@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Dimension temps : une ligne par jour, année 2013."
+    columns:
+      - name: date_key
+        description: "Clé de substitution au format AAAAMMJJ."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_airline
+    description: "Dimension des compagnies aériennes."
+    columns:
+      - name: carrier_code
+        description: "Code IATA de la compagnie."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_airport
+    description: "Dimension des aéroports."
+    columns:
+      - name: airport_code
+        description: "Code FAA de l'aéroport."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_plane
+    description: "Dimension des avions."
+    columns:
+      - name: tailnum
+        description: "Numéro d'immatriculation de l'avion."
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_flights
+    description: "Table de faits des vols : une ligne par vol."
+    columns:
+      - name: flight_id
+        description: "Identifiant unique du vol."
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: "Lien vers la dimension temps."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: carrier_code
+        description: "Lien vers la dimension compagnies."
+        tests:
+          - relationships:
+              to: ref('dim_airline')
+              field: carrier_code
+      - name: origin_airport_code
+        description: "Lien vers la dimension aéroports."
+        tests:
+          - relationships:
+              to: ref('dim_airport')
+              field: airport_code
