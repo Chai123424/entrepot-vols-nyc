@@ -1,0 +1,16 @@
+name: entrepot_vols
+version: "1.0.0"
+config-version: 2
+profile: entrepot_vols
+model-paths: ["models"]
+seed-paths: ["seeds"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  entrepot_vols:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+seeds:
+  entrepot_vols:
+    +schema: raw

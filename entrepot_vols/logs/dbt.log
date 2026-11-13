@@ -1,0 +1,490 @@
+[0m21:05:53.490763 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C370A30D70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C36D659090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C37302FC50>]}
+
+
+============================== 21:05:53.499642 | 3371cc36-a116-404d-a2c5-21932d1d684b ==============================
+[0m21:05:53.499642 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m21:05:53.500408 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\lenovo\\entrepot-projet\\entrepot_vols', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt debug', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\lenovo\\entrepot-projet\\entrepot_vols\\logs'}
+[0m21:05:53.501072 [debug] [MainThread]: Tracking: tracking
+[0m21:05:53.554160 [info ] [MainThread]: dbt version: 1.13.0-b1
+[0m21:05:53.554752 [info ] [MainThread]: python version: 3.13.2
+[0m21:05:53.555201 [info ] [MainThread]: python path: C:\Users\lenovo\AppData\Local\Programs\Python\Python313\python.exe
+[0m21:05:53.555774 [info ] [MainThread]: os info: Windows-11-10.0.22000-SP0
+[0m21:05:53.803366 [info ] [MainThread]: Using profiles dir at C:\Users\lenovo\entrepot-projet\entrepot_vols
+[0m21:05:53.804167 [info ] [MainThread]: Using profiles.yml file at C:\Users\lenovo\entrepot-projet\entrepot_vols\profiles.yml
+[0m21:05:53.804952 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\lenovo\entrepot-projet\entrepot_vols\dbt_project.yml
+[0m21:05:53.807542 [info ] [MainThread]: adapter type: postgres
+[0m21:05:53.808322 [info ] [MainThread]: adapter version: 1.11.0
+[0m21:05:53.965932 [info ] [MainThread]: Configuration:
+[0m21:05:53.966757 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m21:05:53.967827 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m21:05:53.969119 [info ] [MainThread]: Required dependencies:
+[0m21:05:53.969996 [debug] [MainThread]: Executing "git --help"
+[0m21:05:54.004106 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m21:05:54.004854 [debug] [MainThread]: STDERR: "b''"
+[0m21:05:54.005230 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m21:05:54.005778 [info ] [MainThread]: Connection:
+[0m21:05:54.007055 [info ] [MainThread]:   host: localhost
+[0m21:05:54.008666 [info ] [MainThread]:   port: 5432
+[0m21:05:54.009412 [info ] [MainThread]:   user: postgres
+[0m21:05:54.010090 [info ] [MainThread]:   database: entrepot
+[0m21:05:54.011005 [info ] [MainThread]:   schema: dbt
+[0m21:05:54.011678 [info ] [MainThread]:   connect_timeout: 10
+[0m21:05:54.012233 [info ] [MainThread]:   role: None
+[0m21:05:54.013777 [info ] [MainThread]:   search_path: None
+[0m21:05:54.014548 [info ] [MainThread]:   keepalives_idle: 0
+[0m21:05:54.015158 [info ] [MainThread]:   sslmode: None
+[0m21:05:54.015580 [info ] [MainThread]:   sslcert: None
+[0m21:05:54.016045 [info ] [MainThread]:   sslkey: None
+[0m21:05:54.016520 [info ] [MainThread]:   sslrootcert: None
+[0m21:05:54.017016 [info ] [MainThread]:   application_name: dbt
+[0m21:05:54.017504 [info ] [MainThread]:   autocommit: False
+[0m21:05:54.018040 [info ] [MainThread]:   retries: 1
+[0m21:05:54.018808 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m21:05:54.342141 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m21:05:57.398903 [debug] [MainThread]: Using postgres connection "debug"
+[0m21:05:57.399265 [debug] [MainThread]: On debug: select 1 as id
+[0m21:05:57.399503 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m21:05:57.474580 [debug] [MainThread]: SQL status: SELECT 1 in 0.075 seconds
+[0m21:05:57.475656 [debug] [MainThread]: On debug: Close
+[0m21:05:57.476323 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m21:05:57.477067 [info ] [MainThread]: [32mAll checks passed![0m
+[0m21:05:57.480573 [debug] [MainThread]: Command `dbt debug` succeeded at 21:05:57.480262 after 4.17 seconds
+[0m21:05:57.480915 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m21:05:57.481281 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C37312E9E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C373316210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C3732C27A0>]}
+[0m21:05:57.481657 [debug] [MainThread]: Flushing usage events
+[0m21:05:58.180754 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m21:10:52.258637 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000227872E4D70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022783F09090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789927C50>]}
+
+
+============================== 21:10:52.265961 | adfcbe8f-4ecf-4181-ace1-4ccf08640997 ==============================
+[0m21:10:52.265961 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m21:10:52.267832 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\lenovo\\entrepot-projet\\entrepot_vols', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt seed', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'C:\\Users\\lenovo\\entrepot-projet\\entrepot_vols\\logs'}
+[0m21:10:52.269908 [debug] [MainThread]: Tracking: tracking
+[0m21:10:53.063175 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002278776B490>]}
+[0m21:10:53.129500 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789A5F020>]}
+[0m21:10:53.131489 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m21:10:53.433465 [debug] [MainThread]: checksum: 0dc6c6d1924fe808808e98b8c18e5f0ae52f90b6d1fd5523bdd2cc89bd1795fc, vars: {}, profile: entrepot_vols, target: dev, version: 1.13.0b1
+[0m21:10:53.434518 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m21:10:53.435190 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000227898BF450>]}
+[0m21:10:55.843751 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 2 unused configuration paths:
+- models.entrepot_vols.staging
+- models.entrepot_vols.marts
+[0m21:10:55.849862 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789A23200>]}
+[0m21:10:55.921391 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\manifest.json
+[0m21:10:55.940586 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\semantic_manifest.json
+[0m21:10:56.028529 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\osi_document.json
+[0m21:10:56.062199 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002278A17A5F0>]}
+[0m21:10:56.062754 [info ] [MainThread]: Found 4 seeds, 477 macros
+[0m21:10:56.063386 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789F4DBF0>]}
+[0m21:10:56.066401 [info ] [MainThread]: 
+[0m21:10:56.067202 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m21:10:56.067947 [info ] [MainThread]: 
+[0m21:10:56.068895 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m21:10:56.074093 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot'
+[0m21:10:57.512525 [debug] [ThreadPool]: Using postgres connection "list_entrepot"
+[0m21:10:57.512890 [debug] [ThreadPool]: On list_entrepot: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m21:10:57.513094 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:10:57.566830 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.054 seconds
+[0m21:10:57.568169 [debug] [ThreadPool]: On list_entrepot: Close
+[0m21:10:57.569281 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_entrepot, now create_entrepot_dbt_raw)
+[0m21:10:57.570374 [debug] [ThreadPool]: Creating schema "database: "entrepot"
+schema: "dbt_raw"
+"
+[0m21:10:57.574341 [debug] [ThreadPool]: Using postgres connection "create_entrepot_dbt_raw"
+[0m21:10:57.574649 [debug] [ThreadPool]: On create_entrepot_dbt_raw: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "create_entrepot_dbt_raw"} */
+create schema if not exists "dbt_raw"
+[0m21:10:57.574831 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m21:10:57.617439 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.042 seconds
+[0m21:10:57.618554 [debug] [ThreadPool]: On create_entrepot_dbt_raw: COMMIT
+[0m21:10:57.618940 [debug] [ThreadPool]: Using postgres connection "create_entrepot_dbt_raw"
+[0m21:10:57.619192 [debug] [ThreadPool]: On create_entrepot_dbt_raw: COMMIT
+[0m21:10:57.627856 [debug] [ThreadPool]: SQL status: COMMIT in 0.008 seconds
+[0m21:10:57.628461 [debug] [ThreadPool]: On create_entrepot_dbt_raw: Close
+[0m21:10:57.630735 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot_dbt_raw'
+[0m21:10:57.636796 [debug] [ThreadPool]: Using postgres connection "list_entrepot_dbt_raw"
+[0m21:10:57.637158 [debug] [ThreadPool]: On list_entrepot_dbt_raw: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot_dbt_raw"} */
+select
+      'entrepot' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_raw'
+    union all
+    select
+      'entrepot' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_raw'
+    union all
+    select
+      'entrepot' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_raw'
+    union all
+    select distinct
+     'entrepot' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'dbt_raw'
+  
+[0m21:10:57.637374 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:10:57.682837 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.045 seconds
+[0m21:10:57.684046 [debug] [ThreadPool]: On list_entrepot_dbt_raw: ROLLBACK
+[0m21:10:57.685480 [debug] [ThreadPool]: On list_entrepot_dbt_raw: Close
+[0m21:10:57.689830 [debug] [MainThread]: Using postgres connection "master"
+[0m21:10:57.690168 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m21:10:57.690413 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m21:10:57.737575 [debug] [MainThread]: SQL status: SELECT 0 in 0.047 seconds
+[0m21:10:57.738996 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002278A195490>]}
+[0m21:10:57.739432 [debug] [MainThread]: On master: ROLLBACK
+[0m21:10:57.740689 [debug] [MainThread]: On master: COMMIT
+[0m21:10:57.740945 [debug] [MainThread]: Using postgres connection "master"
+[0m21:10:57.741127 [debug] [MainThread]: On master: COMMIT
+[0m21:10:57.743169 [debug] [MainThread]: SQL status: COMMIT in 0.002 seconds
+[0m21:10:57.743544 [debug] [MainThread]: On master: Close
+[0m21:10:57.756857 [debug] [Thread-3 (]: Began running node seed.entrepot_vols.flights
+[0m21:10:57.757297 [debug] [Thread-4 (]: Began running node seed.entrepot_vols.planes
+[0m21:10:57.757754 [debug] [Thread-2 (]: Began running node seed.entrepot_vols.airports
+[0m21:10:57.759041 [debug] [Thread-1 (]: Began running node seed.entrepot_vols.airlines
+[0m21:10:57.758654 [info ] [Thread-3 (]: 3 of 4 START seed file dbt_raw.flights ......................................... [RUN]
+[0m21:10:57.759564 [info ] [Thread-4 (]: 4 of 4 START seed file dbt_raw.planes .......................................... [RUN]
+[0m21:10:57.761809 [debug] [Thread-3 (]: Acquiring new postgres connection 'seed.entrepot_vols.flights'
+[0m21:10:57.762468 [debug] [Thread-4 (]: Acquiring new postgres connection 'seed.entrepot_vols.planes'
+[0m21:10:57.760147 [info ] [Thread-2 (]: 2 of 4 START seed file dbt_raw.airports ........................................ [RUN]
+[0m21:10:57.763099 [debug] [Thread-3 (]: Began compiling node seed.entrepot_vols.flights
+[0m21:10:57.760895 [info ] [Thread-1 (]: 1 of 4 START seed file dbt_raw.airlines ........................................ [RUN]
+[0m21:10:57.763485 [debug] [Thread-4 (]: Began compiling node seed.entrepot_vols.planes
+[0m21:10:57.763966 [debug] [Thread-2 (]: Acquiring new postgres connection 'seed.entrepot_vols.airports'
+[0m21:10:57.764398 [debug] [Thread-3 (]: Began executing node seed.entrepot_vols.flights
+[0m21:10:57.764927 [debug] [Thread-1 (]: Acquiring new postgres connection 'seed.entrepot_vols.airlines'
+[0m21:10:57.765332 [debug] [Thread-4 (]: Began executing node seed.entrepot_vols.planes
+[0m21:10:57.765712 [debug] [Thread-2 (]: Began compiling node seed.entrepot_vols.airports
+[0m21:10:57.779663 [debug] [Thread-1 (]: Began compiling node seed.entrepot_vols.airlines
+[0m21:10:57.782615 [debug] [Thread-2 (]: Began executing node seed.entrepot_vols.airports
+[0m21:10:57.849613 [debug] [Thread-1 (]: Began executing node seed.entrepot_vols.airlines
+[0m21:10:57.884949 [debug] [Thread-4 (]: Using postgres connection "seed.entrepot_vols.planes"
+[0m21:10:57.885331 [debug] [Thread-4 (]: On seed.entrepot_vols.planes: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "seed.entrepot_vols.planes"} */
+
+    create table "entrepot"."dbt_raw"."planes" ("row_id" integer,"tailnum" text,"year" integer,"type" text,"manufacturer" text,"model" text,"engines" integer,"seats" integer,"speed" integer,"engine" text)
+  
+[0m21:10:57.885578 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m21:10:57.973491 [debug] [Thread-4 (]: SQL status: CREATE TABLE in 0.088 seconds
+[0m21:10:58.162823 [debug] [Thread-2 (]: Using postgres connection "seed.entrepot_vols.airports"
+[0m21:10:58.163244 [debug] [Thread-2 (]: On seed.entrepot_vols.airports: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "seed.entrepot_vols.airports"} */
+
+    create table "entrepot"."dbt_raw"."airports" ("row_id" integer,"faa" text,"name" text,"lat" float8,"lon" float8,"alt" integer,"tz" integer,"dst" text,"tzone" text)
+  
+[0m21:10:58.172750 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m21:10:58.204570 [debug] [Thread-1 (]: Using postgres connection "seed.entrepot_vols.airlines"
+[0m21:10:58.204954 [debug] [Thread-1 (]: On seed.entrepot_vols.airlines: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "seed.entrepot_vols.airlines"} */
+
+    create table "entrepot"."dbt_raw"."airlines" ("row_id" integer,"carrier" text,"name" text)
+  
+[0m21:10:58.205208 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m21:10:58.264278 [debug] [Thread-1 (]: SQL status: CREATE TABLE in 0.059 seconds
+[0m21:10:58.338811 [debug] [Thread-1 (]: Using postgres connection "seed.entrepot_vols.airlines"
+[0m21:10:58.358789 [debug] [Thread-1 (]: On seed.entrepot_vols.airlines: 
+          insert into "entrepot"."dbt_raw"."airlines" ("row_id", "carrier", "name") values
+          (%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s)
+      ...
+[0m21:10:58.390122 [debug] [Thread-2 (]: SQL status: CREATE TABLE in 0.217 seconds
+[0m21:10:58.592085 [debug] [Thread-1 (]: SQL status: INSERT 0 16 in 0.155 seconds
+[0m21:10:58.736794 [debug] [Thread-1 (]: Writing runtime SQL for node "seed.entrepot_vols.airlines"
+[0m21:10:59.404520 [debug] [Thread-1 (]: On seed.entrepot_vols.airlines: COMMIT
+[0m21:10:59.404970 [debug] [Thread-1 (]: Using postgres connection "seed.entrepot_vols.airlines"
+[0m21:10:59.405215 [debug] [Thread-1 (]: On seed.entrepot_vols.airlines: COMMIT
+[0m21:10:59.445618 [debug] [Thread-1 (]: SQL status: COMMIT in 0.040 seconds
+[0m21:10:59.447674 [debug] [Thread-1 (]: On seed.entrepot_vols.airlines: Close
+[0m21:10:59.913583 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002278A1AA4C0>]}
+[0m21:10:59.914424 [info ] [Thread-1 (]: 1 of 4 OK loaded seed file dbt_raw.airlines .................................... [[32mINSERT 16[0m in 1.73s]
+[0m21:11:00.006706 [debug] [Thread-1 (]: Finished running node seed.entrepot_vols.airlines
+[0m21:11:05.117871 [debug] [Thread-2 (]: Using postgres connection "seed.entrepot_vols.airports"
+[0m21:11:05.118699 [debug] [Thread-2 (]: On seed.entrepot_vols.airports: 
+          insert into "entrepot"."dbt_raw"."airports" ("row_id", "faa", "name", "lat", "lon", "alt", "tz", "dst", "tzone") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:11:05.249888 [debug] [Thread-2 (]: SQL status: INSERT 0 1458 in 0.124 seconds
+[0m21:11:05.251009 [debug] [Thread-2 (]: Writing runtime SQL for node "seed.entrepot_vols.airports"
+[0m21:11:05.439635 [debug] [Thread-2 (]: On seed.entrepot_vols.airports: COMMIT
+[0m21:11:05.452961 [debug] [Thread-2 (]: Using postgres connection "seed.entrepot_vols.airports"
+[0m21:11:05.453423 [debug] [Thread-2 (]: On seed.entrepot_vols.airports: COMMIT
+[0m21:11:05.499788 [debug] [Thread-2 (]: SQL status: COMMIT in 0.046 seconds
+[0m21:11:05.501292 [debug] [Thread-2 (]: On seed.entrepot_vols.airports: Close
+[0m21:11:05.548085 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789C33430>]}
+[0m21:11:05.563634 [info ] [Thread-2 (]: 2 of 4 OK loaded seed file dbt_raw.airports .................................... [[32mINSERT 1458[0m in 7.78s]
+[0m21:11:05.626349 [debug] [Thread-2 (]: Finished running node seed.entrepot_vols.airports
+[0m21:11:09.847383 [debug] [Thread-4 (]: Using postgres connection "seed.entrepot_vols.planes"
+[0m21:11:09.847866 [debug] [Thread-4 (]: On seed.entrepot_vols.planes: 
+          insert into "entrepot"."dbt_raw"."planes" ("row_id", "tailnum", "year", "type", "manufacturer", "model", "engines", "seats", "speed", "engine") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%...
+[0m21:11:09.951272 [debug] [Thread-4 (]: SQL status: INSERT 0 3322 in 0.103 seconds
+[0m21:11:09.952344 [debug] [Thread-4 (]: Writing runtime SQL for node "seed.entrepot_vols.planes"
+[0m21:11:10.061018 [debug] [Thread-4 (]: On seed.entrepot_vols.planes: COMMIT
+[0m21:11:10.061414 [debug] [Thread-4 (]: Using postgres connection "seed.entrepot_vols.planes"
+[0m21:11:10.061687 [debug] [Thread-4 (]: On seed.entrepot_vols.planes: COMMIT
+[0m21:11:10.074930 [debug] [Thread-4 (]: SQL status: COMMIT in 0.013 seconds
+[0m21:11:10.075909 [debug] [Thread-4 (]: On seed.entrepot_vols.planes: Close
+[0m21:11:10.090856 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789D267D0>]}
+[0m21:11:10.091388 [info ] [Thread-4 (]: 4 of 4 OK loaded seed file dbt_raw.planes ...................................... [[32mINSERT 3322[0m in 12.33s]
+[0m21:11:10.121451 [debug] [Thread-4 (]: Finished running node seed.entrepot_vols.planes
+[0m21:11:50.314432 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:11:50.314899 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "seed.entrepot_vols.flights"} */
+
+    create table "entrepot"."dbt_raw"."flights" ("row_id" integer,"year" integer,"month" integer,"day" integer,"dep_time" integer,"sched_dep_time" integer,"dep_delay" integer,"arr_time" integer,"sched_arr_time" integer,"arr_delay" integer,"carrier" text,"flight" integer,"tailnum" text,"origin" text,"dest" text,"air_time" integer,"distance" integer,"hour" integer,"minute" integer,"time_hour" timestamp without time zone)
+  
+[0m21:11:50.315221 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m21:11:50.349122 [debug] [Thread-3 (]: SQL status: CREATE TABLE in 0.034 seconds
+[0m21:12:36.506218 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:12:36.506922 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:12:37.272826 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.765 seconds
+[0m21:13:29.605883 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:13:29.606460 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:13:30.155596 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.549 seconds
+[0m21:14:24.336931 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:14:24.337614 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:14:24.993950 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.656 seconds
+[0m21:15:06.194711 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:15:06.195403 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:15:06.609478 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.414 seconds
+[0m21:15:41.887935 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:15:41.888521 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:15:42.279320 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.390 seconds
+[0m21:16:21.336736 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:16:21.337261 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:16:21.801153 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.463 seconds
+[0m21:17:00.667402 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:17:00.668559 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:17:01.151146 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.482 seconds
+[0m21:17:36.578977 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:17:36.579598 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:17:36.963150 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.383 seconds
+[0m21:18:17.102927 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:18:17.103501 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:18:17.464418 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.360 seconds
+[0m21:18:53.913622 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:18:53.914165 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:18:54.364787 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.450 seconds
+[0m21:19:31.993872 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:19:31.994396 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:19:32.400294 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.405 seconds
+[0m21:20:06.033052 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:20:06.033501 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:20:06.385256 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.351 seconds
+[0m21:20:40.173764 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:20:40.174629 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:20:40.544760 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.370 seconds
+[0m21:21:15.524732 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:21:15.525210 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:21:15.883571 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.358 seconds
+[0m21:21:53.228669 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:21:53.229189 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:21:53.618571 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.389 seconds
+[0m21:22:32.280547 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:22:32.281281 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:22:32.728573 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.447 seconds
+[0m21:23:08.459786 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:23:08.460292 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:23:08.883521 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.423 seconds
+[0m21:23:48.527434 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:23:48.528548 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:23:48.898549 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.369 seconds
+[0m21:24:30.672841 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:24:30.674352 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:24:31.248992 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.574 seconds
+[0m21:25:27.167697 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:25:27.168492 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:25:27.827210 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.658 seconds
+[0m21:26:23.625504 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:26:23.626261 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:26:24.880604 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 1.253 seconds
+[0m21:27:23.803217 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:27:23.804656 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:27:24.371757 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.566 seconds
+[0m21:28:22.561979 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:28:22.562921 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:28:23.008365 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.445 seconds
+[0m21:28:58.744214 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:28:58.744830 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:28:59.182947 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.437 seconds
+[0m21:29:46.081372 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:29:46.081935 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:29:46.738245 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.656 seconds
+[0m21:30:27.501532 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:30:27.502265 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:30:27.897605 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.395 seconds
+[0m21:31:15.889476 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:31:15.890740 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:31:16.491730 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.600 seconds
+[0m21:32:07.209974 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:32:07.210971 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:32:07.756471 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.545 seconds
+[0m21:32:57.212346 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:32:57.212863 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:32:58.022048 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.808 seconds
+[0m21:33:33.337917 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:33:33.338874 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:33:33.759063 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.419 seconds
+[0m21:34:21.454994 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:34:21.455616 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:34:22.016954 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.560 seconds
+[0m21:35:09.557769 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:35:09.559143 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:35:10.113824 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.554 seconds
+[0m21:35:56.842888 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:35:56.843451 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:35:57.293321 [debug] [Thread-3 (]: SQL status: INSERT 0 10000 in 0.449 seconds
+[0m21:36:21.518663 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:36:21.519364 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: 
+          insert into "entrepot"."dbt_raw"."flights" ("row_id", "year", "month", "day", "dep_time", "sched_dep_time", "dep_delay", "arr_time", "sched_arr_time", "arr_delay", "carrier", "flight", "tailnum", "origin", "dest", "air_time", "distance", "hour", "minute", "time_hour") values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%...
+[0m21:36:21.777733 [debug] [Thread-3 (]: SQL status: INSERT 0 6776 in 0.258 seconds
+[0m21:36:21.783991 [debug] [Thread-3 (]: Writing runtime SQL for node "seed.entrepot_vols.flights"
+[0m21:36:21.789192 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: COMMIT
+[0m21:36:21.789699 [debug] [Thread-3 (]: Using postgres connection "seed.entrepot_vols.flights"
+[0m21:36:21.790122 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: COMMIT
+[0m21:36:21.800464 [debug] [Thread-3 (]: SQL status: COMMIT in 0.010 seconds
+[0m21:36:21.801669 [debug] [Thread-3 (]: On seed.entrepot_vols.flights: Close
+[0m21:36:21.802607 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'adfcbe8f-4ecf-4181-ace1-4ccf08640997', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789FF8130>]}
+[0m21:36:21.803537 [info ] [Thread-3 (]: 3 of 4 OK loaded seed file dbt_raw.flights ..................................... [[32mINSERT 336776[0m in 1524.04s]
+[0m21:36:57.837118 [debug] [Thread-3 (]: Finished running node seed.entrepot_vols.flights
+[0m21:36:57.840180 [debug] [MainThread]: On master: COMMIT
+[0m21:36:57.840786 [debug] [MainThread]: Using postgres connection "master"
+[0m21:36:57.841194 [debug] [MainThread]: On master: COMMIT
+[0m21:36:57.841534 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m21:36:57.858585 [debug] [MainThread]: SQL status: COMMIT in 0.017 seconds
+[0m21:36:57.858989 [debug] [MainThread]: On master: Close
+[0m21:36:57.859475 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m21:36:57.859820 [debug] [MainThread]: Connection 'create_entrepot_dbt_raw' was properly closed.
+[0m21:36:57.860017 [debug] [MainThread]: Connection 'list_entrepot_dbt_raw' was properly closed.
+[0m21:36:57.860198 [debug] [MainThread]: Connection 'seed.entrepot_vols.flights' was properly closed.
+[0m21:36:57.860368 [debug] [MainThread]: Connection 'seed.entrepot_vols.planes' was properly closed.
+[0m21:36:57.860581 [debug] [MainThread]: Connection 'seed.entrepot_vols.airports' was properly closed.
+[0m21:36:57.860810 [debug] [MainThread]: Connection 'seed.entrepot_vols.airlines' was properly closed.
+[0m21:36:57.861090 [info ] [MainThread]: 
+[0m21:36:57.861531 [info ] [MainThread]: Finished running 4 seeds in 0 hours 26 minutes and 1.79 seconds (1561.79s).
+[0m21:36:57.862667 [debug] [MainThread]: Command end result
+[0m21:36:57.896487 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\manifest.json
+[0m21:36:57.903458 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\semantic_manifest.json
+[0m21:36:57.906966 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\osi_document.json
+[0m21:36:57.914455 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\run_results.json
+[0m21:36:57.914847 [info ] [MainThread]: 
+[0m21:36:57.915965 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m21:36:57.916564 [info ] [MainThread]: 
+[0m21:36:57.918093 [info ] [MainThread]: Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=4
+[0m21:36:57.921435 [debug] [MainThread]: Command `dbt seed` succeeded at 21:36:57.920840 after 1565.83 seconds
+[0m21:36:57.922220 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022785748650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022789D147D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000227873DF3B0>]}
+[0m21:36:57.922675 [debug] [MainThread]: Flushing usage events
+[0m21:36:58.683131 [debug] [MainThread]: An error was encountered while trying to flush usage events

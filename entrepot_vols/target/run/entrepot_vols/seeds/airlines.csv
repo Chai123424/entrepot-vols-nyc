@@ -1,0 +1,14 @@
+
+    
+    
+    
+    create table "entrepot"."dbt_raw"."airlines" ("row_id" integer,"carrier" text,"name" text)
+  ;
+    -- dbt seed --
+    
+          insert into "entrepot"."dbt_raw"."airlines" ("row_id", "carrier", "name") values
+          (%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s),(%s,%s,%s)
+      
+
+;
+  
