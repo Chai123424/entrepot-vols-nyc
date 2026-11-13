@@ -8,8 +8,10 @@ clean-targets: ["target", "dbt_packages"]
 models:
   entrepot_vols:
     staging:
+      +schema: staging
       +materialized: view
     marts:
+      +schema: marts
       +materialized: table
 seeds:
   entrepot_vols:
