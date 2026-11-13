@@ -1,3 +1,4 @@
 .env
 entrepot_vols/profiles.yml
-
+entrepot_vols/target/
+entrepot_vols/logs/
