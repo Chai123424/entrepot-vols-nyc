@@ -859,3 +859,498 @@ drop view if exists "entrepot"."dbt_staging"."stg_airports__dbt_backup" cascade
 [0m21:44:01.405196 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DD318408F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DD315C9430>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002DD317AF5F0>]}
 [0m21:44:01.405559 [debug] [MainThread]: Flushing usage events
 [0m21:44:02.197744 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m21:47:06.923601 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED48D0D70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED1549090>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED6F17C50>]}
+
+
+============================== 21:47:06.928510 | 4edf3495-4e37-48ab-98e0-9e44994c83a4 ==============================
+[0m21:47:06.928510 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m21:47:06.929622 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\lenovo\\entrepot-projet\\entrepot_vols', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt run', 'log_path': 'C:\\Users\\lenovo\\entrepot-projet\\entrepot_vols\\logs'}
+[0m21:47:06.930245 [debug] [MainThread]: Tracking: tracking
+[0m21:47:07.275594 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED4D5B490>]}
+[0m21:47:07.349194 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED704F020>]}
+[0m21:47:07.352127 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m21:47:07.552133 [debug] [MainThread]: checksum: 0dc6c6d1924fe808808e98b8c18e5f0ae52f90b6d1fd5523bdd2cc89bd1795fc, vars: {}, profile: entrepot_vols, target: dev, version: 1.13.0b1
+[0m21:47:07.713085 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m21:47:07.714014 [debug] [MainThread]: Partial parsing: added file: entrepot_vols://models\marts\dim_date.sql
+[0m21:47:08.009618 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED74D2B50>]}
+[0m21:47:08.086158 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\manifest.json
+[0m21:47:08.089495 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\semantic_manifest.json
+[0m21:47:08.129763 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\osi_document.json
+[0m21:47:08.150485 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED75233E0>]}
+[0m21:47:08.151228 [info ] [MainThread]: Found 5 models, 4 seeds, 477 macros
+[0m21:47:08.152007 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED77F60B0>]}
+[0m21:47:08.155476 [info ] [MainThread]: 
+[0m21:47:08.156405 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m21:47:08.157235 [info ] [MainThread]: 
+[0m21:47:08.158048 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m21:47:08.163616 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot'
+[0m21:47:08.172955 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot'
+[0m21:47:08.241060 [debug] [ThreadPool]: Using postgres connection "list_entrepot"
+[0m21:47:08.241662 [debug] [ThreadPool]: Using postgres connection "list_entrepot"
+[0m21:47:08.242134 [debug] [ThreadPool]: On list_entrepot: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m21:47:08.242560 [debug] [ThreadPool]: On list_entrepot: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m21:47:08.243016 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:47:08.243455 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:47:08.270969 [debug] [ThreadPool]: SQL status: SELECT 6 in 0.028 seconds
+[0m21:47:08.272928 [debug] [ThreadPool]: On list_entrepot: Close
+[0m21:47:08.273403 [debug] [ThreadPool]: SQL status: SELECT 6 in 0.030 seconds
+[0m21:47:08.274748 [debug] [ThreadPool]: On list_entrepot: Close
+[0m21:47:08.275774 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_entrepot, now create_entrepot_dbt_marts)
+[0m21:47:08.276600 [debug] [ThreadPool]: Creating schema "database: "entrepot"
+schema: "dbt_marts"
+"
+[0m21:47:08.283221 [debug] [ThreadPool]: Using postgres connection "create_entrepot_dbt_marts"
+[0m21:47:08.283633 [debug] [ThreadPool]: On create_entrepot_dbt_marts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "create_entrepot_dbt_marts"} */
+create schema if not exists "dbt_marts"
+[0m21:47:08.283937 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m21:47:08.308151 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.024 seconds
+[0m21:47:08.309228 [debug] [ThreadPool]: On create_entrepot_dbt_marts: COMMIT
+[0m21:47:08.309510 [debug] [ThreadPool]: Using postgres connection "create_entrepot_dbt_marts"
+[0m21:47:08.309730 [debug] [ThreadPool]: On create_entrepot_dbt_marts: COMMIT
+[0m21:47:08.314850 [debug] [ThreadPool]: SQL status: COMMIT in 0.005 seconds
+[0m21:47:08.315361 [debug] [ThreadPool]: On create_entrepot_dbt_marts: Close
+[0m21:47:08.318136 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot_dbt_staging'
+[0m21:47:08.324116 [debug] [ThreadPool]: Using postgres connection "list_entrepot_dbt_staging"
+[0m21:47:08.324709 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot_dbt_raw'
+[0m21:47:08.325521 [debug] [ThreadPool]: On list_entrepot_dbt_staging: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot_dbt_staging"} */
+select
+      'entrepot' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'entrepot' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_staging'
+    union all
+    select
+      'entrepot' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_staging'
+    union all
+    select distinct
+     'entrepot' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'dbt_staging'
+  
+[0m21:47:08.326211 [debug] [ThreadPool]: Acquiring new postgres connection 'list_entrepot_dbt_marts'
+[0m21:47:08.327341 [debug] [ThreadPool]: Using postgres connection "list_entrepot_dbt_raw"
+[0m21:47:08.327771 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:47:08.328961 [debug] [ThreadPool]: Using postgres connection "list_entrepot_dbt_marts"
+[0m21:47:08.329318 [debug] [ThreadPool]: On list_entrepot_dbt_raw: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot_dbt_raw"} */
+select
+      'entrepot' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_raw'
+    union all
+    select
+      'entrepot' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_raw'
+    union all
+    select
+      'entrepot' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_raw'
+    union all
+    select distinct
+     'entrepot' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'dbt_raw'
+  
+[0m21:47:08.329941 [debug] [ThreadPool]: On list_entrepot_dbt_marts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "list_entrepot_dbt_marts"} */
+select
+      'entrepot' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'entrepot' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_marts'
+    union all
+    select
+      'entrepot' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'dbt_marts'
+    union all
+    select distinct
+     'entrepot' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'dbt_marts'
+  
+[0m21:47:08.330322 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:47:08.330686 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m21:47:08.349276 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.019 seconds
+[0m21:47:08.350527 [debug] [ThreadPool]: On list_entrepot_dbt_raw: ROLLBACK
+[0m21:47:08.350958 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.023 seconds
+[0m21:47:08.352247 [debug] [ThreadPool]: On list_entrepot_dbt_staging: ROLLBACK
+[0m21:47:08.352821 [debug] [ThreadPool]: On list_entrepot_dbt_raw: Close
+[0m21:47:08.353481 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.023 seconds
+[0m21:47:08.355120 [debug] [ThreadPool]: On list_entrepot_dbt_marts: ROLLBACK
+[0m21:47:08.355432 [debug] [ThreadPool]: On list_entrepot_dbt_staging: Close
+[0m21:47:08.356937 [debug] [ThreadPool]: On list_entrepot_dbt_marts: Close
+[0m21:47:08.362246 [debug] [MainThread]: Using postgres connection "master"
+[0m21:47:08.362578 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m21:47:08.362819 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m21:47:08.388924 [debug] [MainThread]: SQL status: SELECT 4 in 0.026 seconds
+[0m21:47:08.391240 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED7BB5710>]}
+[0m21:47:08.391686 [debug] [MainThread]: On master: ROLLBACK
+[0m21:47:08.392864 [debug] [MainThread]: On master: COMMIT
+[0m21:47:08.393198 [debug] [MainThread]: Using postgres connection "master"
+[0m21:47:08.393463 [debug] [MainThread]: On master: COMMIT
+[0m21:47:08.395094 [debug] [MainThread]: SQL status: COMMIT in 0.001 seconds
+[0m21:47:08.395363 [debug] [MainThread]: On master: Close
+[0m21:47:08.402424 [debug] [Thread-2 (]: Began running node model.entrepot_vols.stg_airports
+[0m21:47:08.402959 [debug] [Thread-3 (]: Began running node model.entrepot_vols.stg_flights
+[0m21:47:08.403418 [debug] [Thread-1 (]: Began running node model.entrepot_vols.stg_airlines
+[0m21:47:08.403801 [debug] [Thread-4 (]: Began running node model.entrepot_vols.stg_planes
+[0m21:47:08.404375 [info ] [Thread-2 (]: 2 of 5 START sql view model dbt_staging.stg_airports ........................... [RUN]
+[0m21:47:08.405021 [info ] [Thread-3 (]: 3 of 5 START sql view model dbt_staging.stg_flights ............................ [RUN]
+[0m21:47:08.407467 [debug] [Thread-2 (]: Acquiring new postgres connection 'model.entrepot_vols.stg_airports'
+[0m21:47:08.408643 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.entrepot_vols.stg_flights'
+[0m21:47:08.409329 [debug] [Thread-2 (]: Began compiling node model.entrepot_vols.stg_airports
+[0m21:47:08.405948 [info ] [Thread-1 (]: 1 of 5 START sql view model dbt_staging.stg_airlines ........................... [RUN]
+[0m21:47:08.410189 [debug] [Thread-3 (]: Began compiling node model.entrepot_vols.stg_flights
+[0m21:47:08.416279 [debug] [Thread-2 (]: Writing injected SQL for node "model.entrepot_vols.stg_airports"
+[0m21:47:08.416992 [debug] [Thread-1 (]: Acquiring new postgres connection 'model.entrepot_vols.stg_airlines'
+[0m21:47:08.406558 [info ] [Thread-4 (]: 4 of 5 START sql view model dbt_staging.stg_planes ............................. [RUN]
+[0m21:47:08.419243 [debug] [Thread-3 (]: Writing injected SQL for node "model.entrepot_vols.stg_flights"
+[0m21:47:08.419974 [debug] [Thread-1 (]: Began compiling node model.entrepot_vols.stg_airlines
+[0m21:47:08.420740 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.entrepot_vols.stg_planes'
+[0m21:47:08.423435 [debug] [Thread-1 (]: Writing injected SQL for node "model.entrepot_vols.stg_airlines"
+[0m21:47:08.424019 [debug] [Thread-4 (]: Began compiling node model.entrepot_vols.stg_planes
+[0m21:47:08.424510 [debug] [Thread-2 (]: Began executing node model.entrepot_vols.stg_airports
+[0m21:47:08.426616 [debug] [Thread-4 (]: Writing injected SQL for node "model.entrepot_vols.stg_planes"
+[0m21:47:08.453474 [debug] [Thread-3 (]: Began executing node model.entrepot_vols.stg_flights
+[0m21:47:08.461900 [debug] [Thread-2 (]: Writing runtime sql for node "model.entrepot_vols.stg_airports"
+[0m21:47:08.465341 [debug] [Thread-3 (]: Writing runtime sql for node "model.entrepot_vols.stg_flights"
+[0m21:47:08.466115 [debug] [Thread-1 (]: Began executing node model.entrepot_vols.stg_airlines
+[0m21:47:08.469674 [debug] [Thread-1 (]: Writing runtime sql for node "model.entrepot_vols.stg_airlines"
+[0m21:47:08.470605 [debug] [Thread-2 (]: Using postgres connection "model.entrepot_vols.stg_airports"
+[0m21:47:08.471072 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airports"} */
+
+  create view "entrepot"."dbt_staging"."stg_airports__dbt_tmp"
+    
+    
+  as (
+    select
+    faa as airport_code,
+    name as airport_name,
+    lat as latitude,
+    lon as longitude,
+    tzone as timezone
+from "entrepot"."dbt_raw"."airports"
+  );
+[0m21:47:08.471589 [debug] [Thread-3 (]: Using postgres connection "model.entrepot_vols.stg_flights"
+[0m21:47:08.472127 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m21:47:08.472569 [debug] [Thread-4 (]: Began executing node model.entrepot_vols.stg_planes
+[0m21:47:08.473349 [debug] [Thread-1 (]: Using postgres connection "model.entrepot_vols.stg_airlines"
+[0m21:47:08.473937 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_flights"} */
+
+  create view "entrepot"."dbt_staging"."stg_flights__dbt_tmp"
+    
+    
+  as (
+    select
+    row_id::integer as flight_id,
+    make_date(year::integer, month::integer, day::integer) as flight_date,
+    carrier as carrier_code,
+    flight::integer as flight_number,
+    tailnum,
+    origin as origin_airport,
+    dest as dest_airport,
+    dep_delay::numeric as departure_delay_min,
+    arr_delay::numeric as arrival_delay_min,
+    air_time::numeric as air_time_min,
+    distance::numeric as distance_miles,
+    (dep_time is null) as is_cancelled
+from "entrepot"."dbt_raw"."flights"
+  );
+[0m21:47:08.479676 [debug] [Thread-4 (]: Writing runtime sql for node "model.entrepot_vols.stg_planes"
+[0m21:47:08.480276 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airlines"} */
+
+  create view "entrepot"."dbt_staging"."stg_airlines__dbt_tmp"
+    
+    
+  as (
+    select
+    carrier as carrier_code,
+    name as airline_name
+from "entrepot"."dbt_raw"."airlines"
+  );
+[0m21:47:08.480863 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m21:47:08.481504 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m21:47:08.482755 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.stg_planes"
+[0m21:47:08.483229 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_planes"} */
+
+  create view "entrepot"."dbt_staging"."stg_planes__dbt_tmp"
+    
+    
+  as (
+    select
+    tailnum,
+    year::integer as manufacture_year,
+    manufacturer,
+    model,
+    seats::integer as seats
+from "entrepot"."dbt_raw"."planes"
+  );
+[0m21:47:08.483720 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m21:47:08.500661 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.019 seconds
+[0m21:47:08.507102 [debug] [Thread-1 (]: Using postgres connection "model.entrepot_vols.stg_airlines"
+[0m21:47:08.507603 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.027 seconds
+[0m21:47:08.508212 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airlines"} */
+alter table "entrepot"."dbt_staging"."stg_airlines" rename to "stg_airlines__dbt_backup"
+[0m21:47:08.512291 [debug] [Thread-3 (]: Using postgres connection "model.entrepot_vols.stg_flights"
+[0m21:47:08.512959 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_flights"} */
+alter table "entrepot"."dbt_staging"."stg_flights" rename to "stg_flights__dbt_backup"
+[0m21:47:08.514190 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m21:47:08.517023 [debug] [Thread-1 (]: Using postgres connection "model.entrepot_vols.stg_airlines"
+[0m21:47:08.517468 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airlines"} */
+alter table "entrepot"."dbt_staging"."stg_airlines__dbt_tmp" rename to "stg_airlines"
+[0m21:47:08.517984 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.034 seconds
+[0m21:47:08.520696 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.stg_planes"
+[0m21:47:08.521038 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_planes"} */
+alter table "entrepot"."dbt_staging"."stg_planes" rename to "stg_planes__dbt_backup"
+[0m21:47:08.521421 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.008 seconds
+[0m21:47:08.521841 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m21:47:08.525244 [debug] [Thread-3 (]: Using postgres connection "model.entrepot_vols.stg_flights"
+[0m21:47:08.525869 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.054 seconds
+[0m21:47:08.526550 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.005 seconds
+[0m21:47:08.545319 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: COMMIT
+[0m21:47:08.546241 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_flights"} */
+alter table "entrepot"."dbt_staging"."stg_flights__dbt_tmp" rename to "stg_flights"
+[0m21:47:08.549873 [debug] [Thread-2 (]: Using postgres connection "model.entrepot_vols.stg_airports"
+[0m21:47:08.552940 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.stg_planes"
+[0m21:47:08.553698 [debug] [Thread-1 (]: Using postgres connection "model.entrepot_vols.stg_airlines"
+[0m21:47:08.554400 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airports"} */
+alter table "entrepot"."dbt_staging"."stg_airports" rename to "stg_airports__dbt_backup"
+[0m21:47:08.554898 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_planes"} */
+alter table "entrepot"."dbt_staging"."stg_planes__dbt_tmp" rename to "stg_planes"
+[0m21:47:08.555342 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: COMMIT
+[0m21:47:08.556006 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m21:47:08.558430 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: COMMIT
+[0m21:47:08.558960 [debug] [Thread-3 (]: Using postgres connection "model.entrepot_vols.stg_flights"
+[0m21:47:08.559425 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: COMMIT
+[0m21:47:08.559866 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.004 seconds
+[0m21:47:08.560343 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.005 seconds
+[0m21:47:08.561944 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: COMMIT
+[0m21:47:08.562278 [debug] [Thread-1 (]: SQL status: COMMIT in 0.006 seconds
+[0m21:47:08.565015 [debug] [Thread-2 (]: Using postgres connection "model.entrepot_vols.stg_airports"
+[0m21:47:08.565716 [debug] [Thread-3 (]: SQL status: COMMIT in 0.006 seconds
+[0m21:47:08.566234 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.stg_planes"
+[0m21:47:08.571401 [debug] [Thread-1 (]: Applying DROP to: "entrepot"."dbt_staging"."stg_airlines__dbt_backup"
+[0m21:47:08.571922 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airports"} */
+alter table "entrepot"."dbt_staging"."stg_airports__dbt_tmp" rename to "stg_airports"
+[0m21:47:08.573729 [debug] [Thread-3 (]: Applying DROP to: "entrepot"."dbt_staging"."stg_flights__dbt_backup"
+[0m21:47:08.574214 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: COMMIT
+[0m21:47:08.579258 [debug] [Thread-1 (]: Using postgres connection "model.entrepot_vols.stg_airlines"
+[0m21:47:08.580834 [debug] [Thread-3 (]: Using postgres connection "model.entrepot_vols.stg_flights"
+[0m21:47:08.581751 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m21:47:08.582424 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airlines"} */
+drop view if exists "entrepot"."dbt_staging"."stg_airlines__dbt_backup" cascade
+[0m21:47:08.582995 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_flights"} */
+drop view if exists "entrepot"."dbt_staging"."stg_flights__dbt_backup" cascade
+[0m21:47:08.585183 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: COMMIT
+[0m21:47:08.585967 [debug] [Thread-2 (]: Using postgres connection "model.entrepot_vols.stg_airports"
+[0m21:47:08.586411 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: COMMIT
+[0m21:47:08.586815 [debug] [Thread-4 (]: SQL status: COMMIT in 0.005 seconds
+[0m21:47:08.588813 [debug] [Thread-4 (]: Applying DROP to: "entrepot"."dbt_staging"."stg_planes__dbt_backup"
+[0m21:47:08.589866 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.stg_planes"
+[0m21:47:08.590328 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_planes"} */
+drop view if exists "entrepot"."dbt_staging"."stg_planes__dbt_backup" cascade
+[0m21:47:08.591191 [debug] [Thread-2 (]: SQL status: COMMIT in 0.004 seconds
+[0m21:47:08.593327 [debug] [Thread-2 (]: Applying DROP to: "entrepot"."dbt_staging"."stg_airports__dbt_backup"
+[0m21:47:08.594513 [debug] [Thread-2 (]: Using postgres connection "model.entrepot_vols.stg_airports"
+[0m21:47:08.595000 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.stg_airports"} */
+drop view if exists "entrepot"."dbt_staging"."stg_airports__dbt_backup" cascade
+[0m21:47:08.600008 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.009 seconds
+[0m21:47:08.602578 [debug] [Thread-4 (]: On model.entrepot_vols.stg_planes: Close
+[0m21:47:08.604677 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.009 seconds
+[0m21:47:08.606329 [debug] [Thread-2 (]: On model.entrepot_vols.stg_airports: Close
+[0m21:47:08.606784 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.021 seconds
+[0m21:47:08.607310 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.021 seconds
+[0m21:47:08.609440 [debug] [Thread-1 (]: On model.entrepot_vols.stg_airlines: Close
+[0m21:47:08.610753 [debug] [Thread-3 (]: On model.entrepot_vols.stg_flights: Close
+[0m21:47:08.611764 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED77D7D10>]}
+[0m21:47:08.612437 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED782F120>]}
+[0m21:47:08.613352 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED782E990>]}
+[0m21:47:08.613916 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED4D2C230>]}
+[0m21:47:08.614607 [info ] [Thread-4 (]: 4 of 5 OK created sql view model dbt_staging.stg_planes ........................ [[32mCREATE VIEW[0m in 0.18s]
+[0m21:47:08.617278 [debug] [Thread-4 (]: Finished running node model.entrepot_vols.stg_planes
+[0m21:47:08.615290 [info ] [Thread-2 (]: 2 of 5 OK created sql view model dbt_staging.stg_airports ...................... [[32mCREATE VIEW[0m in 0.20s]
+[0m21:47:08.618315 [debug] [Thread-2 (]: Finished running node model.entrepot_vols.stg_airports
+[0m21:47:08.616038 [info ] [Thread-3 (]: 3 of 5 OK created sql view model dbt_staging.stg_flights ....................... [[32mCREATE VIEW[0m in 0.21s]
+[0m21:47:08.620302 [debug] [Thread-3 (]: Finished running node model.entrepot_vols.stg_flights
+[0m21:47:08.616652 [info ] [Thread-1 (]: 1 of 5 OK created sql view model dbt_staging.stg_airlines ...................... [[32mCREATE VIEW[0m in 0.19s]
+[0m21:47:08.621393 [debug] [Thread-1 (]: Finished running node model.entrepot_vols.stg_airlines
+[0m21:47:08.621792 [debug] [Thread-4 (]: Began running node model.entrepot_vols.dim_date
+[0m21:47:08.622212 [info ] [Thread-4 (]: 5 of 5 START sql table model dbt_marts.dim_date ................................ [RUN]
+[0m21:47:08.622967 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.entrepot_vols.stg_planes, now model.entrepot_vols.dim_date)
+[0m21:47:08.623339 [debug] [Thread-4 (]: Began compiling node model.entrepot_vols.dim_date
+[0m21:47:08.625419 [debug] [Thread-4 (]: Writing injected SQL for node "model.entrepot_vols.dim_date"
+[0m21:47:08.627648 [debug] [Thread-4 (]: Began executing node model.entrepot_vols.dim_date
+[0m21:47:08.650512 [debug] [Thread-4 (]: Writing runtime sql for node "model.entrepot_vols.dim_date"
+[0m21:47:08.652549 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.dim_date"
+[0m21:47:08.652980 [debug] [Thread-4 (]: On model.entrepot_vols.dim_date: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.dim_date"} */
+
+  
+    
+
+  create  table "entrepot"."dbt_marts"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with dates as (
+    select generate_series(
+        (select min(flight_date) from "entrepot"."dbt_staging"."stg_flights"),
+        (select max(flight_date) from "entrepot"."dbt_staging"."stg_flights"),
+        interval '1 day'
+    )::date as full_date
+)
+
+select
+    to_char(full_date, 'YYYYMMDD')::integer as date_key,
+    full_date,
+    extract(year from full_date)::integer as year,
+    extract(month from full_date)::integer as month,
+    trim(to_char(full_date, 'Month')) as month_name,
+    extract(quarter from full_date)::integer as quarter,
+    extract(day from full_date)::integer as day,
+    extract(isodow from full_date)::integer as day_of_week,
+    trim(to_char(full_date, 'Day')) as day_name,
+    (extract(isodow from full_date) in (6, 7)) as is_weekend
+from dates
+  );
+  
+[0m21:47:08.653297 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m21:47:08.737069 [debug] [Thread-4 (]: SQL status: SELECT 365 in 0.084 seconds
+[0m21:47:08.743252 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.dim_date"
+[0m21:47:08.743796 [debug] [Thread-4 (]: On model.entrepot_vols.dim_date: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.dim_date"} */
+alter table "entrepot"."dbt_marts"."dim_date__dbt_tmp" rename to "dim_date"
+[0m21:47:08.746356 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m21:47:08.747882 [debug] [Thread-4 (]: On model.entrepot_vols.dim_date: COMMIT
+[0m21:47:08.748289 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.dim_date"
+[0m21:47:08.748809 [debug] [Thread-4 (]: On model.entrepot_vols.dim_date: COMMIT
+[0m21:47:08.754080 [debug] [Thread-4 (]: SQL status: COMMIT in 0.005 seconds
+[0m21:47:08.757116 [debug] [Thread-4 (]: Applying DROP to: "entrepot"."dbt_marts"."dim_date__dbt_backup"
+[0m21:47:08.760928 [debug] [Thread-4 (]: Using postgres connection "model.entrepot_vols.dim_date"
+[0m21:47:08.761557 [debug] [Thread-4 (]: On model.entrepot_vols.dim_date: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "entrepot_vols", "target_name": "dev", "node_id": "model.entrepot_vols.dim_date"} */
+drop table if exists "entrepot"."dbt_marts"."dim_date__dbt_backup" cascade
+[0m21:47:08.763689 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m21:47:08.765659 [debug] [Thread-4 (]: On model.entrepot_vols.dim_date: Close
+[0m21:47:08.766309 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4edf3495-4e37-48ab-98e0-9e44994c83a4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED781E270>]}
+[0m21:47:08.767294 [info ] [Thread-4 (]: 5 of 5 OK created sql table model dbt_marts.dim_date ........................... [[32mSELECT 365[0m in 0.14s]
+[0m21:47:08.768459 [debug] [Thread-4 (]: Finished running node model.entrepot_vols.dim_date
+[0m21:47:08.770258 [debug] [MainThread]: On master: COMMIT
+[0m21:47:08.770642 [debug] [MainThread]: Using postgres connection "master"
+[0m21:47:08.770941 [debug] [MainThread]: On master: COMMIT
+[0m21:47:08.771150 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m21:47:08.793293 [debug] [MainThread]: SQL status: COMMIT in 0.022 seconds
+[0m21:47:08.793779 [debug] [MainThread]: On master: Close
+[0m21:47:08.794362 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m21:47:08.794719 [debug] [MainThread]: Connection 'create_entrepot_dbt_marts' was properly closed.
+[0m21:47:08.795065 [debug] [MainThread]: Connection 'list_entrepot' was properly closed.
+[0m21:47:08.795341 [debug] [MainThread]: Connection 'list_entrepot_dbt_staging' was properly closed.
+[0m21:47:08.795585 [debug] [MainThread]: Connection 'list_entrepot_dbt_raw' was properly closed.
+[0m21:47:08.795814 [debug] [MainThread]: Connection 'list_entrepot_dbt_marts' was properly closed.
+[0m21:47:08.796067 [debug] [MainThread]: Connection 'model.entrepot_vols.stg_airports' was properly closed.
+[0m21:47:08.796367 [debug] [MainThread]: Connection 'model.entrepot_vols.stg_flights' was properly closed.
+[0m21:47:08.796685 [debug] [MainThread]: Connection 'model.entrepot_vols.stg_airlines' was properly closed.
+[0m21:47:08.796914 [debug] [MainThread]: Connection 'model.entrepot_vols.dim_date' was properly closed.
+[0m21:47:08.797341 [info ] [MainThread]: 
+[0m21:47:08.797946 [info ] [MainThread]: Finished running 1 table model, 4 view models in 0 hours 0 minutes and 0.64 seconds (0.64s).
+[0m21:47:08.802367 [debug] [MainThread]: Command end result
+[0m21:47:08.834035 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\manifest.json
+[0m21:47:08.837423 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\semantic_manifest.json
+[0m21:47:08.842006 [debug] [MainThread]: Wrote artifact OsiDocument to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\osi_document.json
+[0m21:47:08.852222 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\lenovo\entrepot-projet\entrepot_vols\target\run_results.json
+[0m21:47:08.852807 [info ] [MainThread]: 
+[0m21:47:08.853421 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m21:47:08.854888 [info ] [MainThread]: 
+[0m21:47:08.857326 [info ] [MainThread]: Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+[0m21:47:08.861155 [debug] [MainThread]: Command `dbt run` succeeded at 21:47:08.860790 after 2.14 seconds
+[0m21:47:08.861779 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED7507EF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED700E750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015ED6CA7B90>]}
+[0m21:47:08.862226 [debug] [MainThread]: Flushing usage events
+[0m21:47:09.950075 [debug] [MainThread]: An error was encountered while trying to flush usage events
