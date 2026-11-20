@@ -1,6 +1,6 @@
 \# Entrepôt de données — Vols NYC 2013
 
-Examen pratique (Master 2 — Sujet 3 : entrepôt de données et restitution).
+Examen pratique (Sujet 3 : entrepôt de données et restitution).
 
 
 
