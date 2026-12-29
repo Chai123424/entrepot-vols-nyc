@@ -1,0 +1,78 @@
+name: entrepot-vols-reproductible
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: entrepot_db_reproductible
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}
+      POSTGRES_DB: entrepot
+    volumes:
+      - pgdata_reproductible:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d entrepot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  dbt:
+    build:
+      context: .
+      dockerfile: automatisation/Dockerfile.dbt
+    container_name: dbt_reproductible
+    working_dir: /projet/entrepot_vols
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./entrepot_vols:/projet/entrepot_vols
+      - ./automatisation:/automatisation:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -c
+      - >-
+        python /automatisation/charger_raw.py &&
+        dbt run --profiles-dir /automatisation &&
+        dbt test --profiles-dir /automatisation &&
+        dbt docs generate --profiles-dir /automatisation
+
+  metabase:
+    image: metabase/metabase:v0.65.4.3
+    container_name: metabase_reproductible
+    restart: unless-stopped
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+    ports:
+      - "127.0.0.1:${METABASE_PORT:-3000}:3000"
+    volumes:
+      - metabase_data_reproductible:/metabase-data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  metabase-init:
+    image: python:3.12-alpine
+    container_name: metabase_init_reproductible
+    environment:
+      METABASE_URL: http://metabase:3000
+      METABASE_ADMIN_EMAIL: ${METABASE_ADMIN_EMAIL}
+      METABASE_ADMIN_PASSWORD: ${METABASE_ADMIN_PASSWORD}
+      POSTGRES_HOST: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./automatisation:/automatisation:ro
+    depends_on:
+      dbt:
+        condition: service_completed_successfully
+      metabase:
+        condition: service_started
+    command: ["python", "/automatisation/initialiser_metabase.py"]
+
+volumes:
+  pgdata_reproductible:
+  metabase_data_reproductible:

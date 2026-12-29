@@ -1,178 +1,143 @@
-\# Entrepôt de données — Vols NYC 2013
+# Entrepôt de données — Vols NYC 2013
 
-Examen pratique (Sujet 3 : entrepôt de données et restitution).
+Projet réalisé dans le cadre de l’examen pratique de M2 — **Sujet 3 : entrepôt de données et restitution**.
 
+L’objectif est de transformer les vols au départ de New York en 2013 en un entrepôt PostgreSQL exploitable par des analystes. dbt Core construit le schéma en étoile et vérifie sa qualité. Metabase restitue les résultats dans un tableau de bord consacré aux retards.
 
+**Auteure : Chaimae Faiz**
 
-J'ai pris les 336 776 vols au départ de New York en 2013, chargés dans PostgreSQL,
+## Démarrage rapide pour le correcteur — Windows
 
-transformés en schéma en étoile avec dbt, puis visualisés dans un tableau de bord
+### Prérequis
 
-Metabase pour analyser les retards. J'ai choisi ce dataset parce que la ponctualité
+- Windows avec PowerShell ;
+- Git ;
+- Docker Desktop démarré ;
+- une connexion Internet pour le premier téléchargement des images.
 
-des vols est un vrai problème de fiabilité de système, ce qui colle avec mon Master.
+Aucune installation locale de Python, PostgreSQL, dbt ou Metabase n’est nécessaire.
 
-
-
-\*\*Chaimae Faiz\*\*
-
-
-
-\## Architecture
-
-
-
-```mermaid
-
-flowchart LR
-
-&#x20;   CSV\["4 CSV\&lt;br/\&gt;(nycflights13)"] --\&gt;|"dbt seed"| RAW\["dbt\_raw\&lt;br/\&gt;PostgreSQL (Docker)"]
-
-&#x20;   RAW --\&gt; STG\["dbt\_staging\&lt;br/\&gt;4 vues"]
-
-&#x20;   STG --\&gt; MARTS\["dbt\_marts\&lt;br/\&gt;schéma en étoile :\&lt;br/\&gt;fct\_flights + 4 dimensions"]
-
-&#x20;   MARTS --\&gt; MB\["Metabase (Docker)\&lt;br/\&gt;port 3000"]
-
-```
-
-
-
-Trois outils : PostgreSQL 16 et Metabase dans Docker, dbt Core pour
-
-les transformations et les tests.
-
-
-
-\## Prérequis
-
-
-
-Docker Desktop , Python, Git. 
-
-
-
-\## Installation
-
-
-
-1\. Cloner le dépôt, puis `cd entrepot-projet`
-
-2\. Copier `.env.example` en `.env` et y mettre un mot de passe PostgreSQL
-
-&#x20;  (le `.env` n'est pas versionné, aucun secret dans le dépôt)
-
-3\. `docker compose up -d`
-
-4\. `pip install dbt-postgres`
-
-5\. Créer `entrepot\_vols/profiles.yml` (ignoré par Git, il contient le mot de passe) :
-
-&#x20;  ```yaml
-
-&#x20;  entrepot\_vols:
-
-&#x20;    target: dev
-
-&#x20;    outputs:
-
-&#x20;      dev:
-
-&#x20;        type: postgres
-
-&#x20;        host: localhost
-
-&#x20;        port: 5432
-
-&#x20;        user: postgres
-
-&#x20;        password: \&lt;le mot de passe du .env\&gt;
-
-&#x20;        dbname: entrepot
-
-&#x20;        schema: dbt
-
-&#x20;        threads: 4
-
-&#x20;  ```
-
-
-
-\## Lancement
-
-
+### Lancer le projet
 
 ```powershell
-
-cd entrepot\_vols
-
-dbt build
-
+git clone https://github.com/Chai123424/entrepot-vols-nyc.git
+cd entrepot-vols-nyc
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\demarrer_reproductible.ps1
 ```
 
+Le paramètre `ExecutionPolicy` est limité à la fenêtre PowerShell en cours.
 
+Le script :
 
-Cette commande charge les CSV, crée les vues et les tables du schéma en étoile,
+1. génère des secrets locaux dans `.env.reproductible` ;
+2. démarre PostgreSQL 16 et Metabase 0.65.4.3 ;
+3. charge les quatre CSV avec PostgreSQL `COPY` ;
+4. exécute les modèles dbt, les 14 tests et `dbt docs generate` ;
+5. crée le compte Metabase, la connexion PostgreSQL, les quatre cartes et le dashboard ;
+6. vérifie que les requêtes des cartes retournent des résultats ;
+7. affiche l’adresse du dashboard et les identifiants locaux.
 
-et lance les 14 tests. Résultat attendu : `Done. PASS=27 WARN=0 ERROR=0`
+Le premier lancement comprend le téléchargement et la construction des images Docker. À la fin, ouvrir l’adresse affichée, par défaut :
 
-(captures dans `preuves/`).
+```text
+http://localhost:3000
+```
 
+Le compte initial utilise l’adresse `demo@vols-nyc.test`. Le mot de passe est généré aléatoirement et affiché dans le terminal. Il est aussi enregistré dans `.env.reproductible`, **fichier local ignoré par Git**.
 
+### Relancer ou arrêter
 
-\*\*Attention, comptez \~21 minutes\*\* : `dbt seed` insère les 336 776 vols ligne par ligne.
+Une nouvelle exécution du script recharge les données et met à jour les cartes sans créer de deuxième dashboard :
 
-C'est une limite connue de dbt, pas un bug — allez chercher un café.
+```powershell
+.\demarrer_reproductible.ps1
+```
 
+Pour arrêter les conteneurs sans supprimer les volumes :
 
+```powershell
+docker compose --env-file .env.reproductible -f docker-compose.reproductible.yml down
+```
 
-\## Le tableau de bord
+Ne pas ajouter `-v` sauf si l’on souhaite volontairement supprimer les données de cet environnement.
 
+## Architecture
 
+```mermaid
+flowchart LR
+    CSV["4 CSV nycflights13"] --> COPY["PostgreSQL COPY"]
+    COPY --> RAW["Schéma dbt_raw"]
+    RAW --> STG["dbt : 4 vues de staging<br/>schéma dbt_staging"]
+    STG --> MARTS["dbt : tables du schéma dbt_marts<br/>1 fait + 4 dimensions"]
+    MARTS --> TESTS["14 tests dbt + documentation"]
+    MARTS --> API["Script Python d’initialisation<br/>API Metabase"]
+    API --> MB["Dashboard Metabase<br/>port local 3000"]
+```
 
-Metabase sur http://localhost:3000. Au premier lancement, créez un compte et ajoutez
+Les transformations restent réalisées par dbt. `COPY` remplace uniquement le chargement ligne par ligne des seeds dans l’environnement automatisé.
 
-la base : PostgreSQL, hôte entrepot\_db,
+## Modèle en étoile
 
-port `5432`, base `entrepot`, utilisateur `postgres`, mot de passe du `.env`.
+- **`fct_flights`** : une ligne par vol, soit 336 776 lignes ;
+- **`dim_date`** : une ligne par jour ;
+- **`dim_airline`** : une ligne par compagnie ;
+- **`dim_airport`** : une ligne par aéroport ;
+- **`dim_plane`** : une ligne par avion immatriculé.
 
+Les modèles de staging harmonisent les noms et les types. Les tables de faits et dimensions sont matérialisées en tables pour les lectures analytiques.
 
+## Questions métier et résultats
 
-Le dashboard « Vols NYC 2013 — Analyse des retards » répond à 4 questions :
+1. **Comment le trafic évolue-t-il pendant l’année ?**  
+   Le creux de février est visible avec 24 951 vols, tandis que l’activité est maximale pendant l’été.
 
+2. **Quelles compagnies présentent les retards moyens les plus importants ?**  
+   Frontier (`F9`) atteint environ 20,22 minutes et ExpressJet (`EV`) environ 19,96 minutes. Les codes IATA sont utilisés dans le graphique automatisé pour garder l’axe lisible.
 
+3. **L’âge de l’avion semble-t-il lié au retard ?**  
+   Les moyennes ne montrent pas de relation simple et monotone avec l’âge. La classe 8–15 ans obtient la moyenne la plus élevée, environ 14,16 minutes. Ce résultat ne constitue pas une preuve de causalité.
 
-1\. \*\*Vols par mois\*\* — creux en février, pic en juillet
+4. **Quelles sont les principales destinations ?**  
+   Chicago O’Hare arrive en tête avec 17 283 vols, devant Atlanta avec 17 215 et Los Angeles avec 16 174.
 
-2\. \*\*Retard par compagnie\*\* — de \~4 min (US Airways) à \~20 min (Frontier, ExpressJet)
+## Optimisation et preuves mesurées
 
-3\. \*\*L'âge de l'avion joue-t-il ?\*\* — Non : retard stable (9-14 min) quel que soit l'âge.
+Sur l’environnement de test :
 
-&#x20;  Résultat négatif, mais c'est un résultat.
+| Mesure | Premier chargement | Deuxième exécution |
+|---|---:|---:|
+| Chargement des quatre CSV avec `COPY` | 18,7 s | 2,1 s |
+| Modèles dbt exécutés | 9 réussites | 9 réussites |
+| Tests dbt | 14 réussites, 0 erreur | 14 réussites, 0 erreur |
+| Dashboard | Créé | Réutilisé, sans doublon |
 
-4\. \*\*Top destinations\*\* — Chicago, Atlanta, Los Angeles
+Ces temps sont des observations locales, pas une promesse de performance sur une autre machine. Le précédent chargement avec `dbt seed` prenait environ 21 minutes, ce qui justifie l’utilisation de `COPY` pour la reproduction.
 
+Les journaux sont conservés dans :
 
+- `preuves/06_automatisation_dbt.txt` ;
+- `preuves/07_automatisation_metabase.txt` ;
+- `preuves/08_conteneurs_reproductibles.txt`.
 
-\## Mes galères (pour de vrai)
+## Choix techniques
 
+- **PostgreSQL `COPY` plutôt que `dbt seed` pour l’automatisation :** chargement beaucoup plus rapide sur ce volume. Les modèles et tests dbt restent inchangés.
+- **API Metabase plutôt qu’un partage du volume local :** le dashboard est recréé sur une machine vierge sans exporter de compte ou de base interne.
+- **Version Metabase épinglée :** l’API est utilisée avec la version 0.65.4.3 testée, au lieu de `latest`.
+- **dbt dans Docker :** le correcteur n’a pas à gérer les versions de Python et des dépendances sur son poste.
+- **Secrets externalisés :** `.env.reproductible` est ignoré par Git ; seul `.env.reproductible.example` est versionné.
 
+## Limites connues
 
-\- Le seed de 21 minutes : j'ai cru que dbt était planté. Non, c'est juste lent.
+- Le lanceur automatique est actuellement fourni pour Windows/PowerShell.
+- Le premier lancement dépend du réseau et du temps de téléchargement des images.
+- L’instance Metabase est locale ; `localhost` n’est pas une adresse publique.
+- Les données sont limitées à l’année 2013 et l’analyse de l’âge des avions reste descriptive.
+- Les comptes et mots de passe de démonstration ne doivent pas être réutilisés sur un environnement exposé.
 
-\- Metabase qui « oubliait » mon compte : sa base interne était dans le conteneur.
+## Données
 
-&#x20; Corrigé avec le volume `metabase\_data` dans le `docker-compose.yml`.
+Jeu de données du package R `nycflights13`, récupéré au format CSV depuis :
 
-\- Les CSV ont une première colonne sans nom (héritage de R), corrigée par
-
-&#x20; `corriger\_en\_tetes.py` avant le seed.
-
-
-
-\## Données
-
-
-
-Package R `nycflights13`, en CSV via https://github.com/vincentarelbundock/Rdatasets
-
+https://github.com/vincentarelbundock/Rdatasets

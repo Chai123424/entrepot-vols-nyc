@@ -1,0 +1,179 @@
+dbt_reproductible  | COPY airlines: 16 lignes contrôlées.
+dbt_reproductible  | COPY airports: 1458 lignes contrôlées.
+dbt_reproductible  | COPY flights: 336776 lignes contrôlées.
+dbt_reproductible  | COPY planes: 3322 lignes contrôlées.
+dbt_reproductible  | Chargement brut terminé en 18.7 s.
+dbt_reproductible  | [0m20:09:36  Running with dbt=1.13.0-b1
+dbt_reproductible  | [0m20:09:37  Registered adapter: postgres=1.11.0
+dbt_reproductible  | [0m20:09:37  Unable to do partial parsing because profile has changed
+dbt_reproductible  | [0m20:09:39  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+dbt_reproductible  | functionality
+dbt_reproductible  | Found top-level arguments to test `relationships` defined on 'fct_flights' in
+dbt_reproductible  | package 'entrepot_vols' (models/marts/schema.yml). Arguments to generic tests
+dbt_reproductible  | should be nested under the `arguments` property.
+dbt_reproductible  | [0m20:09:39  Found 9 models, 4 seeds, 14 data tests, 480 macros
+dbt_reproductible  | [0m20:09:39  
+dbt_reproductible  | [0m20:09:39  Concurrency: 4 threads (target='dev')
+dbt_reproductible  | [0m20:09:39  
+dbt_reproductible  | [0m20:09:40  1 of 9 START sql view model dbt_staging.stg_airlines ........................... [RUN]
+dbt_reproductible  | [0m20:09:40  2 of 9 START sql view model dbt_staging.stg_airports ........................... [RUN]
+dbt_reproductible  | [0m20:09:40  3 of 9 START sql view model dbt_staging.stg_flights ............................ [RUN]
+dbt_reproductible  | [0m20:09:40  4 of 9 START sql view model dbt_staging.stg_planes ............................. [RUN]
+dbt_reproductible  | [0m20:09:40  1 of 9 OK created sql view model dbt_staging.stg_airlines ...................... [[32mCREATE VIEW[0m in 0.60s]
+dbt_reproductible  | [0m20:09:40  2 of 9 OK created sql view model dbt_staging.stg_airports ...................... [[32mCREATE VIEW[0m in 0.60s]
+dbt_reproductible  | [0m20:09:40  4 of 9 OK created sql view model dbt_staging.stg_planes ........................ [[32mCREATE VIEW[0m in 0.60s]
+dbt_reproductible  | [0m20:09:40  3 of 9 OK created sql view model dbt_staging.stg_flights ....................... [[32mCREATE VIEW[0m in 0.61s]
+dbt_reproductible  | [0m20:09:40  5 of 9 START sql table model dbt_marts.dim_airline ............................. [RUN]
+dbt_reproductible  | [0m20:09:40  6 of 9 START sql table model dbt_marts.dim_airport ............................. [RUN]
+dbt_reproductible  | [0m20:09:41  7 of 9 START sql table model dbt_marts.dim_plane ............................... [RUN]
+dbt_reproductible  | [0m20:09:41  8 of 9 START sql table model dbt_marts.dim_date ................................ [RUN]
+dbt_reproductible  | [0m20:09:41  6 of 9 OK created sql table model dbt_marts.dim_airport ........................ [[32mSELECT 1458[0m in 0.36s]
+dbt_reproductible  | [0m20:09:41  5 of 9 OK created sql table model dbt_marts.dim_airline ........................ [[32mSELECT 16[0m in 0.38s]
+dbt_reproductible  | [0m20:09:41  7 of 9 OK created sql table model dbt_marts.dim_plane .......................... [[32mSELECT 3322[0m in 0.39s]
+dbt_reproductible  | [0m20:09:41  8 of 9 OK created sql table model dbt_marts.dim_date ........................... [[32mSELECT 365[0m in 0.42s]
+dbt_reproductible  | [0m20:09:41  9 of 9 START sql table model dbt_marts.fct_flights ............................. [RUN]
+dbt_reproductible  | [0m20:09:43  9 of 9 OK created sql table model dbt_marts.fct_flights ........................ [[32mSELECT 336776[0m in 2.15s]
+dbt_reproductible  | [0m20:09:43  
+dbt_reproductible  | [0m20:09:43  Finished running 5 table models, 4 view models in 0 hours 0 minutes and 3.69 seconds (3.69s).
+dbt_reproductible  | [0m20:09:43  
+dbt_reproductible  | [0m20:09:43  [32mCompleted successfully[0m
+dbt_reproductible  | [0m20:09:43  
+dbt_reproductible  | [0m20:09:43  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+dbt_reproductible  | [0m20:09:43  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+dbt_reproductible  | Summary of encountered deprecations:
+dbt_reproductible  | - MissingArgumentsPropertyInGenericTestDeprecation: 3 occurrences
+dbt_reproductible  | To see all deprecation instances instead of just the first occurrence of each,
+dbt_reproductible  | run command again with the `--show-all-deprecations` flag. You may also need to
+dbt_reproductible  | run with `--no-partial-parse` as some deprecations are only encountered during
+dbt_reproductible  | parsing.
+dbt_reproductible  | [0m20:09:48  Running with dbt=1.13.0-b1
+dbt_reproductible  | [0m20:09:48  Registered adapter: postgres=1.11.0
+dbt_reproductible  | [0m20:09:49  Found 9 models, 4 seeds, 14 data tests, 480 macros
+dbt_reproductible  | [0m20:09:49  
+dbt_reproductible  | [0m20:09:49  Concurrency: 4 threads (target='dev')
+dbt_reproductible  | [0m20:09:49  
+dbt_reproductible  | [0m20:09:49  1 of 14 START test not_null_dim_airline_carrier_code ........................... [RUN]
+dbt_reproductible  | [0m20:09:49  2 of 14 START test not_null_dim_airport_airport_code ........................... [RUN]
+dbt_reproductible  | [0m20:09:49  3 of 14 START test not_null_dim_date_date_key .................................. [RUN]
+dbt_reproductible  | [0m20:09:49  4 of 14 START test not_null_dim_plane_tailnum .................................. [RUN]
+dbt_reproductible  | [0m20:09:50  2 of 14 PASS not_null_dim_airport_airport_code ................................. [[32mPASS[0m in 0.39s]
+dbt_reproductible  | [0m20:09:50  3 of 14 PASS not_null_dim_date_date_key ........................................ [[32mPASS[0m in 0.41s]
+dbt_reproductible  | [0m20:09:50  4 of 14 PASS not_null_dim_plane_tailnum ........................................ [[32mPASS[0m in 0.41s]
+dbt_reproductible  | [0m20:09:50  1 of 14 PASS not_null_dim_airline_carrier_code ................................. [[32mPASS[0m in 0.41s]
+dbt_reproductible  | [0m20:09:50  5 of 14 START test not_null_fct_flights_date_key ............................... [RUN]
+dbt_reproductible  | [0m20:09:50  6 of 14 START test not_null_fct_flights_flight_id .............................. [RUN]
+dbt_reproductible  | [0m20:09:50  7 of 14 START test relationships_fct_flights_carrier_code__carrier_code__ref_dim_airline_  [RUN]
+dbt_reproductible  | [0m20:09:50  8 of 14 START test relationships_fct_flights_date_key__date_key__ref_dim_date_ . [RUN]
+dbt_reproductible  | [0m20:09:50  6 of 14 PASS not_null_fct_flights_flight_id .................................... [[32mPASS[0m in 0.27s]
+dbt_reproductible  | [0m20:09:50  8 of 14 PASS relationships_fct_flights_date_key__date_key__ref_dim_date_ ....... [[32mPASS[0m in 0.28s]
+dbt_reproductible  | [0m20:09:50  5 of 14 PASS not_null_fct_flights_date_key ..................................... [[32mPASS[0m in 0.29s]
+dbt_reproductible  | [0m20:09:50  7 of 14 PASS relationships_fct_flights_carrier_code__carrier_code__ref_dim_airline_  [[32mPASS[0m in 0.29s]
+dbt_reproductible  | [0m20:09:50  9 of 14 START test relationships_fct_flights_origin_airport_code__airport_code__ref_dim_airport_  [RUN]
+dbt_reproductible  | [0m20:09:50  10 of 14 START test unique_dim_airline_carrier_code ............................ [RUN]
+dbt_reproductible  | [0m20:09:50  11 of 14 START test unique_dim_airport_airport_code ............................ [RUN]
+dbt_reproductible  | [0m20:09:50  12 of 14 START test unique_dim_date_date_key ................................... [RUN]
+dbt_reproductible  | [0m20:09:50  12 of 14 PASS unique_dim_date_date_key ......................................... [[32mPASS[0m in 0.18s]
+dbt_reproductible  | [0m20:09:50  10 of 14 PASS unique_dim_airline_carrier_code .................................. [[32mPASS[0m in 0.21s]
+dbt_reproductible  | [0m20:09:50  11 of 14 PASS unique_dim_airport_airport_code .................................. [[32mPASS[0m in 0.20s]
+dbt_reproductible  | [0m20:09:50  9 of 14 PASS relationships_fct_flights_origin_airport_code__airport_code__ref_dim_airport_  [[32mPASS[0m in 0.24s]
+dbt_reproductible  | [0m20:09:50  13 of 14 START test unique_dim_plane_tailnum ................................... [RUN]
+dbt_reproductible  | [0m20:09:50  14 of 14 START test unique_fct_flights_flight_id ............................... [RUN]
+dbt_reproductible  | [0m20:09:50  13 of 14 PASS unique_dim_plane_tailnum ......................................... [[32mPASS[0m in 0.10s]
+dbt_reproductible  | [0m20:09:51  14 of 14 PASS unique_fct_flights_flight_id ..................................... [[32mPASS[0m in 0.46s]
+dbt_reproductible  | [0m20:09:51  
+dbt_reproductible  | [0m20:09:51  Finished running 14 data tests in 0 hours 0 minutes and 1.72 seconds (1.72s).
+dbt_reproductible  | [0m20:09:51  
+dbt_reproductible  | [0m20:09:51  [32mCompleted successfully[0m
+dbt_reproductible  | [0m20:09:51  
+dbt_reproductible  | [0m20:09:51  Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14
+dbt_reproductible  | [0m20:09:55  Running with dbt=1.13.0-b1
+dbt_reproductible  | [0m20:09:56  Registered adapter: postgres=1.11.0
+dbt_reproductible  | [0m20:09:57  Found 9 models, 4 seeds, 14 data tests, 480 macros
+dbt_reproductible  | [0m20:09:57  
+dbt_reproductible  | [0m20:09:57  Concurrency: 4 threads (target='dev')
+dbt_reproductible  | [0m20:09:57  
+dbt_reproductible  | [0m20:09:58  Building catalog
+dbt_reproductible  | [0m20:09:58  Catalog written to /projet/entrepot_vols/target/catalog.json
+dbt_reproductible  | COPY airlines: 16 lignes contrôlées.
+dbt_reproductible  | COPY airports: 1458 lignes contrôlées.
+dbt_reproductible  | COPY flights: 336776 lignes contrôlées.
+dbt_reproductible  | COPY planes: 3322 lignes contrôlées.
+dbt_reproductible  | Chargement brut terminé en 2.1 s.
+dbt_reproductible  | [0m20:41:56  Running with dbt=1.13.0-b1
+dbt_reproductible  | [0m20:41:56  Registered adapter: postgres=1.11.0
+dbt_reproductible  | [0m20:41:57  Found 9 models, 4 seeds, 14 data tests, 480 macros
+dbt_reproductible  | [0m20:41:57  
+dbt_reproductible  | [0m20:41:57  Concurrency: 4 threads (target='dev')
+dbt_reproductible  | [0m20:41:57  
+dbt_reproductible  | [0m20:41:58  1 of 9 START sql view model dbt_staging.stg_airlines ........................... [RUN]
+dbt_reproductible  | [0m20:41:58  2 of 9 START sql view model dbt_staging.stg_airports ........................... [RUN]
+dbt_reproductible  | [0m20:41:58  3 of 9 START sql view model dbt_staging.stg_flights ............................ [RUN]
+dbt_reproductible  | [0m20:41:58  4 of 9 START sql view model dbt_staging.stg_planes ............................. [RUN]
+dbt_reproductible  | [0m20:41:58  4 of 9 OK created sql view model dbt_staging.stg_planes ........................ [[32mCREATE VIEW[0m in 0.47s]
+dbt_reproductible  | [0m20:41:58  2 of 9 OK created sql view model dbt_staging.stg_airports ...................... [[32mCREATE VIEW[0m in 0.50s]
+dbt_reproductible  | [0m20:41:58  1 of 9 OK created sql view model dbt_staging.stg_airlines ...................... [[32mCREATE VIEW[0m in 0.50s]
+dbt_reproductible  | [0m20:41:58  3 of 9 OK created sql view model dbt_staging.stg_flights ....................... [[32mCREATE VIEW[0m in 0.50s]
+dbt_reproductible  | [0m20:41:58  5 of 9 START sql table model dbt_marts.dim_plane ............................... [RUN]
+dbt_reproductible  | [0m20:41:58  6 of 9 START sql table model dbt_marts.dim_airport ............................. [RUN]
+dbt_reproductible  | [0m20:41:58  7 of 9 START sql table model dbt_marts.dim_airline ............................. [RUN]
+dbt_reproductible  | [0m20:41:58  8 of 9 START sql table model dbt_marts.dim_date ................................ [RUN]
+dbt_reproductible  | [0m20:41:59  5 of 9 OK created sql table model dbt_marts.dim_plane .......................... [[32mSELECT 3322[0m in 0.27s]
+dbt_reproductible  | [0m20:41:59  6 of 9 OK created sql table model dbt_marts.dim_airport ........................ [[32mSELECT 1458[0m in 0.28s]
+dbt_reproductible  | [0m20:41:59  7 of 9 OK created sql table model dbt_marts.dim_airline ........................ [[32mSELECT 16[0m in 0.28s]
+dbt_reproductible  | [0m20:41:59  8 of 9 OK created sql table model dbt_marts.dim_date ........................... [[32mSELECT 365[0m in 0.31s]
+dbt_reproductible  | [0m20:41:59  9 of 9 START sql table model dbt_marts.fct_flights ............................. [RUN]
+dbt_reproductible  | [0m20:42:03  9 of 9 OK created sql table model dbt_marts.fct_flights ........................ [[32mSELECT 336776[0m in 4.25s]
+dbt_reproductible  | [0m20:42:03  
+dbt_reproductible  | [0m20:42:03  Finished running 5 table models, 4 view models in 0 hours 0 minutes and 5.63 seconds (5.63s).
+dbt_reproductible  | [0m20:42:03  
+dbt_reproductible  | [0m20:42:03  [32mCompleted successfully[0m
+dbt_reproductible  | [0m20:42:03  
+dbt_reproductible  | [0m20:42:03  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=9
+dbt_reproductible  | [0m20:42:06  Running with dbt=1.13.0-b1
+dbt_reproductible  | [0m20:42:06  Registered adapter: postgres=1.11.0
+dbt_reproductible  | [0m20:42:07  Found 9 models, 4 seeds, 14 data tests, 480 macros
+dbt_reproductible  | [0m20:42:07  
+dbt_reproductible  | [0m20:42:07  Concurrency: 4 threads (target='dev')
+dbt_reproductible  | [0m20:42:07  
+dbt_reproductible  | [0m20:42:08  1 of 14 START test not_null_dim_airline_carrier_code ........................... [RUN]
+dbt_reproductible  | [0m20:42:08  2 of 14 START test not_null_dim_airport_airport_code ........................... [RUN]
+dbt_reproductible  | [0m20:42:08  3 of 14 START test not_null_dim_date_date_key .................................. [RUN]
+dbt_reproductible  | [0m20:42:08  4 of 14 START test not_null_dim_plane_tailnum .................................. [RUN]
+dbt_reproductible  | [0m20:42:08  1 of 14 PASS not_null_dim_airline_carrier_code ................................. [[32mPASS[0m in 0.25s]
+dbt_reproductible  | [0m20:42:08  3 of 14 PASS not_null_dim_date_date_key ........................................ [[32mPASS[0m in 0.25s]
+dbt_reproductible  | [0m20:42:08  2 of 14 PASS not_null_dim_airport_airport_code ................................. [[32mPASS[0m in 0.26s]
+dbt_reproductible  | [0m20:42:08  4 of 14 PASS not_null_dim_plane_tailnum ........................................ [[32mPASS[0m in 0.25s]
+dbt_reproductible  | [0m20:42:08  5 of 14 START test not_null_fct_flights_date_key ............................... [RUN]
+dbt_reproductible  | [0m20:42:08  6 of 14 START test not_null_fct_flights_flight_id .............................. [RUN]
+dbt_reproductible  | [0m20:42:08  7 of 14 START test relationships_fct_flights_carrier_code__carrier_code__ref_dim_airline_  [RUN]
+dbt_reproductible  | [0m20:42:08  8 of 14 START test relationships_fct_flights_date_key__date_key__ref_dim_date_ . [RUN]
+dbt_reproductible  | [0m20:42:08  6 of 14 PASS not_null_fct_flights_flight_id .................................... [[32mPASS[0m in 0.67s]
+dbt_reproductible  | [0m20:42:08  8 of 14 PASS relationships_fct_flights_date_key__date_key__ref_dim_date_ ....... [[32mPASS[0m in 0.66s]
+dbt_reproductible  | [0m20:42:08  7 of 14 PASS relationships_fct_flights_carrier_code__carrier_code__ref_dim_airline_  [[32mPASS[0m in 0.67s]
+dbt_reproductible  | [0m20:42:08  5 of 14 PASS not_null_fct_flights_date_key ..................................... [[32mPASS[0m in 0.68s]
+dbt_reproductible  | [0m20:42:08  9 of 14 START test relationships_fct_flights_origin_airport_code__airport_code__ref_dim_airport_  [RUN]
+dbt_reproductible  | [0m20:42:08  10 of 14 START test unique_dim_airline_carrier_code ............................ [RUN]
+dbt_reproductible  | [0m20:42:09  11 of 14 START test unique_dim_airport_airport_code ............................ [RUN]
+dbt_reproductible  | [0m20:42:09  12 of 14 START test unique_dim_date_date_key ................................... [RUN]
+dbt_reproductible  | [0m20:42:09  10 of 14 PASS unique_dim_airline_carrier_code .................................. [[32mPASS[0m in 0.13s]
+dbt_reproductible  | [0m20:42:09  11 of 14 PASS unique_dim_airport_airport_code .................................. [[32mPASS[0m in 0.13s]
+dbt_reproductible  | [0m20:42:09  12 of 14 PASS unique_dim_date_date_key ......................................... [[32mPASS[0m in 0.13s]
+dbt_reproductible  | [0m20:42:09  13 of 14 START test unique_dim_plane_tailnum ................................... [RUN]
+dbt_reproductible  | [0m20:42:09  14 of 14 START test unique_fct_flights_flight_id ............................... [RUN]
+dbt_reproductible  | [0m20:42:09  9 of 14 PASS relationships_fct_flights_origin_airport_code__airport_code__ref_dim_airport_  [[32mPASS[0m in 0.16s]
+dbt_reproductible  | [0m20:42:09  13 of 14 PASS unique_dim_plane_tailnum ......................................... [[32mPASS[0m in 0.08s]
+dbt_reproductible  | [0m20:42:09  14 of 14 PASS unique_fct_flights_flight_id ..................................... [[32mPASS[0m in 0.33s]
+dbt_reproductible  | [0m20:42:09  
+dbt_reproductible  | [0m20:42:09  Finished running 14 data tests in 0 hours 0 minutes and 1.70 seconds (1.70s).
+dbt_reproductible  | [0m20:42:09  
+dbt_reproductible  | [0m20:42:09  [32mCompleted successfully[0m
+dbt_reproductible  | [0m20:42:09  
+dbt_reproductible  | [0m20:42:09  Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14
+dbt_reproductible  | [0m20:42:12  Running with dbt=1.13.0-b1
+dbt_reproductible  | [0m20:42:12  Registered adapter: postgres=1.11.0
+dbt_reproductible  | [0m20:42:13  Found 9 models, 4 seeds, 14 data tests, 480 macros
+dbt_reproductible  | [0m20:42:13  
+dbt_reproductible  | [0m20:42:13  Concurrency: 4 threads (target='dev')
+dbt_reproductible  | [0m20:42:13  
+dbt_reproductible  | [0m20:42:14  Building catalog
+dbt_reproductible  | [0m20:42:14  Catalog written to /projet/entrepot_vols/target/catalog.json

@@ -1,0 +1,12 @@
+entrepot_vols:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: postgres
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: entrepot
+      schema: dbt
+      threads: 4
