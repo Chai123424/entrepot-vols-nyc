@@ -13,3 +13,18 @@ metabase_init_reproductible  | Requête validée: Top 10 destinations (10 lignes
 metabase_init_reproductible  | AUTOMATISATION_METABASE_OK
 metabase_init_reproductible  | DASHBOARD_ID=2
 metabase_init_reproductible  | URL_INTERNE=http://metabase:3000/dashboard/2
+metabase_init_reproductible  | Metabase est prêt.
+metabase_init_reproductible  | Connexion à l'instance Metabase existante réussie.
+metabase_init_reproductible  | Connexion PostgreSQL réutilisée (id=2).
+metabase_init_reproductible  | Carte mise à jour: Vols par mois
+metabase_init_reproductible  | Carte mise à jour: Retard moyen au départ par compagnie
+metabase_init_reproductible  | Carte mise à jour: Retard moyen selon l'âge de l'avion
+metabase_init_reproductible  | Carte mise à jour: Top 10 destinations
+metabase_init_reproductible  | Dashboard réutilisé (id=2).
+metabase_init_reproductible  | Requête validée: Vols par mois (12 lignes).
+metabase_init_reproductible  | Requête validée: Retard moyen au départ par compagnie (16 lignes).
+metabase_init_reproductible  | Requête validée: Retard moyen selon l'âge de l'avion (8 lignes).
+metabase_init_reproductible  | Requête validée: Top 10 destinations (10 lignes).
+metabase_init_reproductible  | AUTOMATISATION_METABASE_OK
+metabase_init_reproductible  | DASHBOARD_ID=2
+metabase_init_reproductible  | URL_INTERNE=http://metabase:3000/dashboard/2

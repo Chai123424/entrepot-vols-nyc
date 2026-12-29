@@ -9,6 +9,18 @@ models:
         tests:
           - unique
           - not_null
+      - name: month
+        description: "Numéro du mois, de 1 (janvier) à 12 (décembre)."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      - name: day_of_week
+        description: "Jour ISO de la semaine, de 1 (lundi) à 7 (dimanche)."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7]
 
   - name: dim_airline
     description: "Dimension des compagnies aériennes."
@@ -20,7 +32,7 @@ models:
           - not_null
 
   - name: dim_airport
-    description: "Dimension des aéroports."
+    description: "Dimension des aéroports, complétée par quatre destinations absentes du référentiel initial."
     columns:
       - name: airport_code
         description: "Code FAA de l'aéroport."
@@ -50,17 +62,30 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_date')
-              field: date_key
+              arguments:
+                to: ref('dim_date')
+                field: date_key
       - name: carrier_code
-        description: "Lien vers la dimension compagnies."
+        description: "Code IATA de la compagnie, obligatoire pour chaque vol."
         tests:
+          - not_null
           - relationships:
-              to: ref('dim_airline')
-              field: carrier_code
+              arguments:
+                to: ref('dim_airline')
+                field: carrier_code
       - name: origin_airport_code
-        description: "Lien vers la dimension aéroports."
+        description: "Code FAA de l'aéroport d'origine, obligatoire pour chaque vol."
         tests:
+          - not_null
           - relationships:
-              to: ref('dim_airport')
-              field: airport_code
+              arguments:
+                to: ref('dim_airport')
+                field: airport_code
+      - name: dest_airport_code
+        description: "Code FAA de l'aéroport de destination, obligatoire et référencé dans la dimension."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_airport')
+                field: airport_code

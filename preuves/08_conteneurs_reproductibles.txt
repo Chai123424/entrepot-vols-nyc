@@ -1,3 +1,3 @@
-NAME                        IMAGE                         COMMAND                  SERVICE    CREATED          STATUS                    PORTS
-entrepot_db_reproductible   postgres:16                   "docker-entrypoint.s…"   postgres   52 minutes ago   Up 52 minutes (healthy)   5432/tcp
-metabase_reproductible      metabase/metabase:v0.65.4.3   "/app/run_metabase.sh"   metabase   52 minutes ago   Up 52 minutes             127.0.0.1:3300->3000/tcp
+NAME                        IMAGE                         COMMAND                  SERVICE    CREATED       STATUS                    PORTS
+entrepot_db_reproductible   postgres:16                   "docker-entrypoint.s…"   postgres   4 hours ago   Up 31 minutes (healthy)   5432/tcp
+metabase_reproductible      metabase/metabase:v0.65.4.3   "/app/run_metabase.sh"   metabase   4 hours ago   Up 31 minutes             127.0.0.1:3300->3000/tcp

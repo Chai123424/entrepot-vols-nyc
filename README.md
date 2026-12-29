@@ -33,7 +33,7 @@ Le script :
 1. génère des secrets locaux dans `.env.reproductible` ;
 2. démarre PostgreSQL 16 et Metabase 0.65.4.3 ;
 3. charge les quatre CSV avec PostgreSQL `COPY` ;
-4. exécute les modèles dbt, les 14 tests et `dbt docs generate` ;
+4. exécute les modèles dbt, les 20 tests et `dbt docs generate` ;
 5. crée le compte Metabase, la connexion PostgreSQL, les quatre cartes et le dashboard ;
 6. vérifie que les requêtes des cartes retournent des résultats ;
 7. affiche l’adresse du dashboard et les identifiants locaux.
@@ -70,7 +70,7 @@ flowchart LR
     COPY --> RAW["Schéma dbt_raw"]
     RAW --> STG["dbt : 4 vues de staging<br/>schéma dbt_staging"]
     STG --> MARTS["dbt : tables du schéma dbt_marts<br/>1 fait + 4 dimensions"]
-    MARTS --> TESTS["14 tests dbt + documentation"]
+    MARTS --> TESTS["20 tests dbt + documentation"]
     MARTS --> API["Script Python d’initialisation<br/>API Metabase"]
     API --> MB["Dashboard Metabase<br/>port local 3000"]
 ```
@@ -82,10 +82,16 @@ Les transformations restent réalisées par dbt. `COPY` remplace uniquement le c
 - **`fct_flights`** : une ligne par vol, soit 336 776 lignes ;
 - **`dim_date`** : une ligne par jour ;
 - **`dim_airline`** : une ligne par compagnie ;
-- **`dim_airport`** : une ligne par aéroport ;
+- **`dim_airport`** : une ligne par aéroport, soit 1 462 références après complément ;
 - **`dim_plane`** : une ligne par avion immatriculé.
 
 Les modèles de staging harmonisent les noms et les types. Les tables de faits et dimensions sont matérialisées en tables pour les lectures analytiques.
+
+### Correction du référentiel des aéroports
+
+L’ajout du test de relation sur les destinations a révélé 7 602 vols vers quatre codes absents du fichier `airports.csv` initial : `SJU`, `BQN`, `STT` et `PSE`. Ces vols étaient écartés des jointures avec la dimension.
+
+`dim_airport` ajoute maintenant ces quatre références, avec leurs noms et fuseaux horaires, mais laisse leurs coordonnées à `NULL` plutôt que d’inventer des valeurs. Aucun vol n’est supprimé. Le typage explicite de `stg_airports` garantit le même comportement avec `dbt seed` et avec `COPY`. La relation entre les destinations et la dimension est désormais validée par les 20 tests.
 
 ## Questions métier et résultats
 
@@ -105,12 +111,13 @@ Les modèles de staging harmonisent les noms et les types. Les tables de faits e
 
 Sur l’environnement de test :
 
-| Mesure | Premier chargement | Deuxième exécution |
-|---|---:|---:|
-| Chargement des quatre CSV avec `COPY` | 18,7 s | 2,1 s |
-| Modèles dbt exécutés | 9 réussites | 9 réussites |
-| Tests dbt | 14 réussites, 0 erreur | 14 réussites, 0 erreur |
-| Dashboard | Créé | Réutilisé, sans doublon |
+| Mesure | Résultat observé |
+|---|---:|
+| Premier chargement des quatre CSV avec `COPY` | 18,7 s |
+| Chargement lors d’une relance | 2,1 s |
+| Modèles dbt exécutés | 9 réussites, 0 erreur |
+| Tests dbt après enrichissement | 20 réussites, 0 erreur |
+| Dashboard après plusieurs relances | Un seul dashboard, sans doublon |
 
 Ces temps sont des observations locales, pas une promesse de performance sur une autre machine. Le précédent chargement avec `dbt seed` prenait environ 21 minutes, ce qui justifie l’utilisation de `COPY` pour la reproduction.
 
@@ -118,11 +125,12 @@ Les journaux sont conservés dans :
 
 - `preuves/06_automatisation_dbt.txt` ;
 - `preuves/07_automatisation_metabase.txt` ;
-- `preuves/08_conteneurs_reproductibles.txt`.
+- `preuves/08_conteneurs_reproductibles.txt` ;
+- `preuves/10_dbt_test_20_PASS.txt`.
 
 ## Choix techniques
 
-- **PostgreSQL `COPY` plutôt que `dbt seed` pour l’automatisation :** chargement beaucoup plus rapide sur ce volume. Les modèles et tests dbt restent inchangés.
+- **PostgreSQL `COPY` plutôt que `dbt seed` pour l’automatisation :** chargement beaucoup plus rapide sur ce volume. dbt conserve les transformations, les tests et la documentation.
 - **API Metabase plutôt qu’un partage du volume local :** le dashboard est recréé sur une machine vierge sans exporter de compte ou de base interne.
 - **Version Metabase épinglée :** l’API est utilisée avec la version 0.65.4.3 testée, au lieu de `latest`.
 - **dbt dans Docker :** le correcteur n’a pas à gérer les versions de Python et des dépendances sur son poste.

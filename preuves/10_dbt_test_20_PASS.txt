@@ -1,0 +1,53 @@
+23:54:55  Running with dbt=1.13.0-b1
+23:54:55  Registered adapter: postgres=1.11.0
+23:54:56  Unable to do partial parsing because profile has changed
+23:54:57  Found 9 models, 4 seeds, 20 data tests, 477 macros
+23:54:57  
+23:54:57  Concurrency: 4 threads (target='dev')
+23:54:57  
+23:54:57  1 of 20 START test accepted_values_dim_date_day_of_week__1__2__3__4__5__6__7 ... [RUN]
+23:54:57  3 of 20 START test not_null_dim_airline_carrier_code ........................... [RUN]
+23:54:57  4 of 20 START test not_null_dim_airport_airport_code ........................... [RUN]
+23:54:57  2 of 20 START test accepted_values_dim_date_month__1__2__3__4__5__6__7__8__9__10__11__12  [RUN]
+23:54:57  1 of 20 PASS accepted_values_dim_date_day_of_week__1__2__3__4__5__6__7 ......... [PASS in 0.11s]
+23:54:57  5 of 20 START test not_null_dim_date_date_key .................................. [RUN]
+23:54:57  2 of 20 PASS accepted_values_dim_date_month__1__2__3__4__5__6__7__8__9__10__11__12  [PASS in 0.10s]
+23:54:57  3 of 20 PASS not_null_dim_airline_carrier_code ................................. [PASS in 0.11s]
+23:54:57  4 of 20 PASS not_null_dim_airport_airport_code ................................. [PASS in 0.11s]
+23:54:57  6 of 20 START test not_null_dim_plane_tailnum .................................. [RUN]
+23:54:57  7 of 20 START test not_null_fct_flights_carrier_code ........................... [RUN]
+23:54:57  8 of 20 START test not_null_fct_flights_date_key ............................... [RUN]
+23:54:57  8 of 20 PASS not_null_fct_flights_date_key ..................................... [PASS in 0.07s]
+23:54:57  7 of 20 PASS not_null_fct_flights_carrier_code ................................. [PASS in 0.08s]
+23:54:57  9 of 20 START test not_null_fct_flights_dest_airport_code ...................... [RUN]
+23:54:57  5 of 20 PASS not_null_dim_date_date_key ........................................ [PASS in 0.10s]
+23:54:57  6 of 20 PASS not_null_dim_plane_tailnum ........................................ [PASS in 0.09s]
+23:54:57  10 of 20 START test not_null_fct_flights_flight_id ............................. [RUN]
+23:54:57  11 of 20 START test not_null_fct_flights_origin_airport_code ................... [RUN]
+23:54:57  12 of 20 START test relationships_fct_flights_carrier_code__carrier_code__ref_dim_airline_  [RUN]
+23:54:57  10 of 20 PASS not_null_fct_flights_flight_id ................................... [PASS in 0.07s]
+23:54:57  13 of 20 START test relationships_fct_flights_date_key__date_key__ref_dim_date_  [RUN]
+23:54:57  9 of 20 PASS not_null_fct_flights_dest_airport_code ............................ [PASS in 0.11s]
+23:54:57  11 of 20 PASS not_null_fct_flights_origin_airport_code ......................... [PASS in 0.10s]
+23:54:57  14 of 20 START test relationships_fct_flights_dest_airport_code__airport_code__ref_dim_airport_  [RUN]
+23:54:57  12 of 20 PASS relationships_fct_flights_carrier_code__carrier_code__ref_dim_airline_  [PASS in 0.09s]
+23:54:57  15 of 20 START test relationships_fct_flights_origin_airport_code__airport_code__ref_dim_airport_  [RUN]
+23:54:57  16 of 20 START test unique_dim_airline_carrier_code ............................ [RUN]
+23:54:58  13 of 20 PASS relationships_fct_flights_date_key__date_key__ref_dim_date_ ...... [PASS in 0.08s]
+23:54:58  17 of 20 START test unique_dim_airport_airport_code ............................ [RUN]
+23:54:58  16 of 20 PASS unique_dim_airline_carrier_code .................................. [PASS in 0.06s]
+23:54:58  18 of 20 START test unique_dim_date_date_key ................................... [RUN]
+23:54:58  17 of 20 PASS unique_dim_airport_airport_code .................................. [PASS in 0.05s]
+23:54:58  19 of 20 START test unique_dim_plane_tailnum ................................... [RUN]
+23:54:58  14 of 20 PASS relationships_fct_flights_dest_airport_code__airport_code__ref_dim_airport_  [PASS in 0.11s]
+23:54:58  15 of 20 PASS relationships_fct_flights_origin_airport_code__airport_code__ref_dim_airport_  [PASS in 0.10s]
+23:54:58  18 of 20 PASS unique_dim_date_date_key ......................................... [PASS in 0.05s]
+23:54:58  20 of 20 START test unique_fct_flights_flight_id ............................... [RUN]
+23:54:58  19 of 20 PASS unique_dim_plane_tailnum ......................................... [PASS in 0.04s]
+23:54:58  20 of 20 PASS unique_fct_flights_flight_id ..................................... [PASS in 0.18s]
+23:54:58  
+23:54:58  Finished running 20 data tests in 0 hours 0 minutes and 0.80 seconds (0.80s).
+23:54:58  
+23:54:58  Completed successfully
+23:54:58  
+23:54:58  Done. PASS=20 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=20
